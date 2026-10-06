@@ -1,0 +1,8 @@
+# Private assets (resumes, transcripts, etc.)
+assets/
+
+# Local credentials and editor/OS artifacts
+.env
+.env.*
+!.env.example
+.DS_Store

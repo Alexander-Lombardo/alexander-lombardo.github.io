@@ -1,0 +1,278 @@
+/* Minimal Theme - Customized for Portfolio */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fafafa;
+  padding: 50px;
+  font: 14px/1.5 "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #333;
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #222;
+  margin: 0 0 20px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 22px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-top: 40px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+h4 {
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+p {
+  margin: 0 0 20px;
+}
+
+a {
+  color: #267CB9;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #069;
+  text-decoration: underline;
+}
+
+.wrapper {
+  width: 860px;
+  margin: 0 auto;
+}
+
+header {
+  width: 270px;
+  float: left;
+  position: fixed;
+  padding-right: 20px;
+}
+
+header h1 {
+  font-size: 24px;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+header p {
+  font-size: 14px;
+  color: #666;
+}
+
+header nav {
+  margin: 20px 0;
+}
+
+header nav a {
+  display: block;
+  padding: 6px 0;
+  color: #267CB9;
+  font-weight: 600;
+}
+
+header nav a:hover {
+  color: #069;
+}
+
+header p.view {
+  margin-top: 30px;
+}
+
+header p.view a {
+  font-weight: 600;
+  display: block;
+  padding: 3px 0;
+}
+
+section {
+  width: 500px;
+  float: right;
+  padding-bottom: 50px;
+}
+
+section ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0 0 20px;
+}
+
+section ul li {
+  margin-bottom: 8px;
+}
+
+section ul.contact-links {
+  list-style: none;
+  padding-left: 0;
+}
+
+section ul.contact-links li {
+  display: inline-block;
+  margin-right: 20px;
+}
+
+section ul.contact-links a {
+  font-weight: 600;
+}
+
+pre, code {
+  font-family: Monaco, Consolas, "Lucida Console", monospace;
+  color: #333;
+  font-size: 12px;
+}
+
+pre {
+  padding: 16px;
+  overflow: auto;
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+code {
+  background: #f8f8f8;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #267CB9;
+  color: #fff;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background-color: #069;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Two calls to action side by side */
+.button + .button {
+  margin-left: 10px;
+}
+
+/* Note attached to a project entry (private source, availability, caveats) */
+.note {
+  font-size: 13px;
+  color: #666;
+  border-left: 3px solid #ddd;
+  padding-left: 12px;
+  margin: 0 0 20px;
+}
+
+footer {
+  width: 270px;
+  float: left;
+  position: fixed;
+  bottom: 50px;
+}
+
+footer p {
+  font-size: 12px;
+  color: #aaa;
+}
+
+footer a {
+  color: #888;
+}
+
+footer a:hover {
+  color: #267CB9;
+}
+
+/* Responsive Design */
+@media print, screen and (max-width: 960px) {
+  .wrapper {
+    width: auto;
+    margin: 0;
+  }
+
+  header, section, footer {
+    float: none;
+    position: static;
+    width: auto;
+  }
+
+  header {
+    padding-right: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+
+  header nav a {
+    display: inline-block;
+    margin-right: 20px;
+  }
+
+  footer {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 30px;
+  }
+}
+
+@media print, screen and (max-width: 720px) {
+  body {
+    padding: 20px;
+    font-size: 13px;
+  }
+
+  header nav a {
+    display: block;
+    margin-right: 0;
+  }
+
+  .button {
+    display: block;
+    width: fit-content;
+  }
+
+  .button + .button {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}
+
+@media print {
+  body {
+    padding: 0.4in;
+    font-size: 12pt;
+    color: #000;
+  }
+
+  .button {
+    background: none;
+    color: #000;
+    padding: 0;
+    font-weight: 600;
+  }
+}
