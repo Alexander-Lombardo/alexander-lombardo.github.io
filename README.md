@@ -1,7 +1,7 @@
 # Portfolio Website
 
-Personal portfolio for Alexander Lombardo — finance graduate focused on financial
-analysis, reporting automation, and investment underwriting.
+Personal portfolio for Alexander Lombardo — master's student in quantitative finance
+focused on financial analysis, reporting automation, underwriting, and options research.
 
 Live at <https://alexander-lombardo.github.io/>
 

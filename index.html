@@ -1,11 +1,15 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Alexander Lombardo | Financial Analysis Portfolio</title>
-    <meta name="description" content="Alexander Lombardo — finance graduate building automated financial analysis, reporting, and investment underwriting tools.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alexander Lombardo | Finance Portfolio</title>
+    <meta name="description" content="Alexander Lombardo — master's student in quantitative finance building financial analysis, reporting, underwriting, and options research tools.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alexander-lombardo.github.io/">
+    <meta property="og:title" content="Alexander Lombardo | Finance Portfolio">
+    <meta property="og:description" content="Master's student in quantitative finance building financial analysis, reporting, underwriting, and options research tools.">
     <link rel="stylesheet" href="stylesheets/styles.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700">
   </head>
@@ -13,7 +17,7 @@
     <div class="wrapper">
       <header>
         <h1>Alexander Lombardo</h1>
-        <p>Finance &middot; Financial Planning &amp; Analysis</p>
+        <p>Finance &middot; Quantitative Finance &amp; Financial Analysis</p>
         <nav>
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
@@ -24,53 +28,63 @@
         </nav>
         <p class="view">
           <a href="https://github.com/alexander-lombardo">View My GitHub Profile</a>
-          <a href="https://alexander-lombardo.github.io/languages/">Try the Language Platform</a>
         </p>
       </header>
 
       <section>
         <h2 id="about">About Me</h2>
         <p>
-          I am a finance graduate (B.S., cum laude, University at Albany) who builds
-          automated financial analysis and reporting tools. I design the analytical logic
-          and the data structure, build the tooling, and validate every output against
-          source data.
+          I am a master's student in Quantitative Finance and Insurance at the University
+          of Turin and a finance graduate of the University at Albany (B.S., cum laude).
+          I build financial analysis and reporting tools: I design the analytical logic and
+          the data structure, build the tooling, and validate every output against source
+          data.
         </p>
         <p>
-          My work centers on financial statement analysis, real estate underwriting, and
-          reporting automation &mdash; taking a manual, repetitive analysis and turning it into
-          a documented workflow that produces the same answer every time. I am looking for
-          an analyst role in reporting, planning, or decision support.
+          My work centers on financial statement analysis, real estate underwriting, options
+          pricing, and reporting automation &mdash; taking a manual, repetitive analysis and
+          turning it into a documented workflow that produces the same answer every time. I
+          am interested in analyst roles in reporting, planning, risk, and investment analysis.
+        </p>
+        <p>
+          Authorized to work in the United States and the European Union. Open to remote
+          roles and relocation.
         </p>
 
         <h2 id="projects">Analytical Projects</h2>
 
-        <p>
-          Self-directed builds. I design the analytical logic and data structure, build the
-          tooling, and validate every output against source data.
-        </p>
-
-        <h3>Multifamily Investment Underwriting Model</h3>
-        <p>A Python model for evaluating rental property investments, including operating income,
-          financing, cash flow, and sensitivity analysis. Source code is private; a methodology
-          walkthrough is available on request.</p>
-        <p><a href="mailto:alexander.h.lombardo@gmail.com?subject=Underwriting%20model%20walkthrough" class="button">Request a Walkthrough</a></p>
-
         <h3>Financial Reporting Automation Tool</h3>
-        <p>A Python workflow that turns SEC filings into financial trend analysis, interactive
-          charts, and presentation-ready reports, with figures traceable to source filings.</p>
+        <p>Turns a company's SEC filings into financial trend analysis, interactive charts,
+          and presentation-ready reports, with every figure traceable to its source filing.
+          Built in Python.</p>
         <p><a href="https://github.com/alexander-lombardo/financial-analyst-project" class="button">View on GitHub</a></p>
 
-        <h3>Language Learning Platform</h3>
-        <p>Browser-based courses in six languages, with flashcards, exercises, pronunciation
-          audio, and progress saved locally. Built with JavaScript, HTML, and CSS.</p>
+        <h3>Multifamily Investment Underwriting Model</h3>
+        <p>Evaluates rental property investments from operating income through financing,
+          cash flow, and sensitivity analysis. Built in Python. Source code is private; a
+          methodology walkthrough is available on request.</p>
+        <p><a href="mailto:alexander.h.lombardo@gmail.com?subject=Underwriting%20model%20walkthrough" class="button">Request a Walkthrough</a></p>
+
+        <h3>Options Research and Pricing Tools</h3>
+        <p>A set of tools for researching listed options before any position is taken,
+          tested through simulated (paper) trading.</p>
+        <ul>
+          <li>Pulls option chains and quotes from a brokerage market-data API and company fundamentals from SEC EDGAR</li>
+          <li>Compares implied volatility with realized volatility, and prices the same idea across several expiries to show the move needed to break even against how often that move has occurred</li>
+          <li>Runs a daily rule-based scan of about 2,000 listed stocks and ETFs to flag candidates for review</li>
+          <li>Every position starts from a written thesis with an exit rule, and results are judged against conditions set in advance: sample size, return after fees, drawdown limit, exit-rule adherence, and a benchmark comparison</li>
+          <li>Black-Scholes pricing, Greeks, Monte Carlo simulation, and strategy templates are public in the pricing toolkit below</li>
+        </ul>
+        <p class="note">Research code is private. Results are tracked in simulated (paper)
+          trading; nothing here is investment advice.</p>
+        <p><a href="https://github.com/alexander-lombardo/options-builder" class="button">View the Pricing Toolkit on GitHub</a></p>
+
+        <h3>Other Work</h3>
+        <p><strong>Language Learning Platform.</strong> Browser-based courses in six languages,
+          with flashcards, exercises, pronunciation audio, and progress saved locally. Built
+          with JavaScript, HTML, and CSS.</p>
         <p><a href="https://alexander-lombardo.github.io/languages/" class="button">Open the Live Demo</a>
           <a href="https://github.com/alexander-lombardo/languages" class="button">View on GitHub</a></p>
-
-        <h3>Options Strategy Builder</h3>
-        <p>A Python toolkit for options pricing, strategy comparison, simulation, and risk
-          analysis, with an interactive dashboard.</p>
-        <p><a href="https://github.com/alexander-lombardo/options-builder" class="button">View on GitHub</a></p>
 
         <h2 id="skills">Skills</h2>
 
@@ -82,6 +96,7 @@
           <li>Cash flow analysis and the DuPont framework</li>
           <li>Liquidity and solvency metrics</li>
           <li>Real estate underwriting: NOI, DSCR, cap rate, IRR</li>
+          <li>Options pricing: Black-Scholes, Greeks, implied volatility</li>
           <li>GAAP fundamentals</li>
         </ul>
 
@@ -108,7 +123,12 @@
         </ul>
 
         <h2 id="education">Education</h2>
-        <h3>State University of New York at Albany</h3>
+        <h3>University of Turin (Universit&agrave; degli Studi di Torino)</h3>
+        <p>
+          Master's degree in Quantitative Finance and Insurance, taught in English<br>
+          2026 to present
+        </p>
+        <h3>University at Albany, State University of New York</h3>
         <p>
           Bachelor of Science in Business Administration, Finance Concentration<br>
           Graduated cum laude (GPA: 3.33/4.0) — December 2021
@@ -116,7 +136,7 @@
 
         <h2 id="contact">Contact</h2>
         <p>I'm always interested in discussing new projects and opportunities.</p>
-        <p>Location: New York</p>
+        <p>Authorized to work in the United States and the European Union. Open to remote roles and relocation.</p>
         <ul class="contact-links">
           <li><a href="https://github.com/alexander-lombardo">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a></li>
