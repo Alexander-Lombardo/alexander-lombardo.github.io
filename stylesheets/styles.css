@@ -174,9 +174,17 @@ pre code {
   text-decoration: none;
 }
 
-/* Two calls to action side by side */
-.button + .button {
-  margin-left: 10px;
+/* A row of calls to action: even spacing, and an even gap when they wrap */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* A command shown as an example: wrap rather than scroll on small screens */
+pre.command {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Note attached to a project entry (private source, availability, caveats) */
@@ -256,9 +264,9 @@ footer a:hover {
     width: fit-content;
   }
 
-  .button + .button {
-    margin-left: 0;
-    margin-top: 10px;
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
