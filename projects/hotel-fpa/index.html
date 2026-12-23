@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hotel profit review | Alexander Lombardo</title>
+    <meta name="description" content="Would 1,104 more room nights have erased a Jacksonville hotel's December 2025 loss? An independent FP&amp;A case study with an Excel model and one-page report.">
+    <link rel="canonical" href="https://alexanderhlombardo.com/projects/hotel-fpa/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://alexanderhlombardo.com/projects/hotel-fpa/">
+    <meta property="og:title" content="Would selling the missing room nights have erased the loss?">
+    <meta property="og:description" content="A hotel improved gross operating profit by $216,776 in a year and still missed budget by $271,036.">
+    <link rel="icon" type="image/svg+xml" href="../../brand/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+    <link rel="stylesheet" href="../../stylesheets/styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="" width="36" height="36">Alexander Lombardo</a>
+        <nav aria-label="Main">
+          <a href="../../#projects" aria-current="location">Projects</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../#career">Career</a>
+          <a href="../../#contact">Contact</a>
+          <a href="../../public/Alexander-Lombardo-Resume.html">Resume</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap article hotel">
+      <article>
+        <p class="kicker">Hotel FP&amp;A &nbsp; / &nbsp; Jacksonville, Florida &nbsp; / &nbsp; December 2025</p>
+        <h1>Would selling the missing room nights have erased the loss?</h1>
+        <p class="dek"><strong>Almost.</strong> At an illustrative $95 rate and $30 cost per extra night, selling all 1,104 missing room nights would still have left an $822 loss.</p>
+        <div class="actions">
+          <a class="button" href="Deerwood-Dec-2025.pdf">One-page report (PDF)</a>
+          <a class="button quiet" href="Deerwood-Dec-2025.xlsx" download>Download model (Excel)</a>
+        </div>
+
+        <h2>Why a better year still missed budget</h2>
+        <p>Delta Hotels by Marriott Jacksonville Deerwood reported a gross operating loss of $72,582 in December. Gross operating profit (GOP) improved by $216,776 from a year earlier, almost entirely because costs fell. Revenue rose just $682.</p>
+        <p>The budget called for a $198,454 profit. The hotel sold 2,973 room nights against a plan of 4,077, and the average rate fell about $37 short of plan. Together, those two differences explain $259,854 of the $271,036 shortfall.</p>
+
+        <figure class="bridge" aria-labelledby="bridge-title">
+          <figcaption id="bridge-title">From budgeted to actual gross operating profit</figcaption>
+          <div class="bridge-axis" aria-hidden="true"><span>−$150k</span><span>$0</span><span>+$200k</span></div>
+          <ol>
+            <li class="total">
+              <span>Budgeted GOP</span><span class="track" aria-hidden="true" style="--from:0;--to:198454"></span>
+              <strong>$198,454</strong>
+            </li>
+            <li class="loss">
+              <span>Room nights sold</span><span class="track" aria-hidden="true" style="--from:198454;--to:49575"></span>
+              <strong>−$148,879</strong>
+            </li>
+            <li class="loss">
+              <span>Room rate</span><span class="track" aria-hidden="true" style="--from:49575;--to:-61400"></span>
+              <strong>−$110,975</strong>
+            </li>
+            <li class="loss">
+              <span>Other revenue</span><span class="track" aria-hidden="true" style="--from:-61400;--to:-133513"></span>
+              <strong>−$72,113</strong>
+            </li>
+            <li class="gain">
+              <span>Department costs</span><span class="track" aria-hidden="true" style="--from:-133513;--to:-51306"></span>
+              <strong>+$82,207</strong>
+            </li>
+            <li class="loss">
+              <span>Shared costs</span><span class="track" aria-hidden="true" style="--from:-51306;--to:-72582"></span>
+              <strong>−$21,276</strong>
+            </li>
+            <li class="total">
+              <span>Actual GOP</span><span class="track" aria-hidden="true" style="--from:0;--to:-72582"></span>
+              <strong>−$72,582</strong>
+            </li>
+          </ol>
+          <p>The room rate step takes GOP from a $49,575 profit to a $61,400 loss. The average rate reflects both pricing and the mix of guests. Other revenue combines food and beverage, other departments and miscellaneous income. Figures are rounded to the nearest dollar.</p>
+        </figure>
+
+        <h2>What I would do</h2>
+        <p>I would ask the controller why shared costs ran $21,276 over budget. Then I would check demand by date with the revenue manager and target nights when a new booking would leave at least $65.75 after added costs without displacing a higher-paying guest.</p>
+        <p>At $95 less $30 in costs, those 1,104 nights contribute $71,760. Raising the rate to <strong>$95.75</strong> would break even. At the original $65 margin, reaching budget would take 4,170 extra nights. Only 2,173 went unsold.</p>
+
+        <h2>Assumptions and limits</h2>
+        <p>The model assumes all 166 rooms were available for 31 days, existing rates and fixed costs stayed the same, and extra guests added no food or beverage profit. Monthly totals cannot show which dates had demand or how much an extra stay would cost.</p>
+        <p>I used SQL to reconcile 51 figures from a saved extract of the hotel’s December 2025 asset management report (sections II, IV and V). The Excel model includes 30 checks. The original report link returned “Access Denied,” so I could not compare the extract with the PDF. To test your own assumptions, change the yellow cells on the Break-even sheet.</p>
+        <p><em>Independent case study by Alexander Lombardo. No affiliation with Marriott, the hotel, its owners or its manager.</em></p>
+      </article>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
+    </footer>
+  </body>
+</html>

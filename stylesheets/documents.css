@@ -1,0 +1,27 @@
+/* Screen navigation for the two print-ready documents. */
+.document-head{display:none}
+@media screen{
+  .document-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    max-width:8.5in;margin:0 auto 18px;font:16px/1.4 "Source Sans 3",Helvetica,Arial,sans-serif}
+  .document-head a{color:#1f3a5f;text-underline-offset:3px}
+  .document-head .brand{display:flex;align-items:center;gap:12px;color:#14181d;
+    font:600 21px/1 "Source Serif 4",Georgia,serif;text-decoration:none}
+  :focus-visible{outline:3px solid #33649c;outline-offset:3px}
+  body .sheet{max-width:100%}
+}
+@media screen and (max-width:840px){
+  body .sheet{min-height:0}
+  .sheet .page{padding:22px 18px!important;overflow-wrap:anywhere}
+  .sheet .cols{grid-template-columns:minmax(0,1fr)}
+  .sheet:has(.cols){padding:20px;overflow-wrap:anywhere}
+}
+@media screen and (max-width:600px){
+  .sheet .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet .tag{float:none;text-align:left;margin-bottom:12px}
+  .sheet .page div[style*="space-between"]{flex-wrap:wrap;row-gap:2px!important}
+  .sheet .page div[style*="nowrap"]{white-space:normal!important;text-align:left!important}
+  .sheet .page div[style*="display: grid"]{grid-template-columns:1fr!important}
+  .sheet .n{white-space:normal;padding-left:3px}
+  .sheet .grid td,.sheet .grid th{font-size:10px;padding:3px 1px}
+  .sheet:has(.cols){padding:14px}
+}
