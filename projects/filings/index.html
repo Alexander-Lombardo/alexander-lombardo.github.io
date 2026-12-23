@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ten years of a retailer, from its SEC filings | Alexander Lombardo</title>
+    <meta name="description" content="Compare ten years of revenue, margins, cash flow and liquidity for Target, Walmart and Costco. Every figure links to its SEC filing.">
+    <link rel="canonical" href="https://alexanderhlombardo.com/projects/filings/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alexanderhlombardo.com/projects/filings/">
+    <meta property="og:title" content="Ten years of a retailer, from its SEC filings">
+    <meta property="og:description" content="Compare ten years of revenue, margins, cash flow and liquidity for Target, Walmart and Costco. Every figure links to its SEC filing.">
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
+    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../stylesheets/styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="../../"><img src="../../brand/logo-light.svg" alt="" width="52" height="52">Alexander Lombardo</a>
+        <nav aria-label="Main">
+          <a href="../../#projects" aria-current="location">Projects</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../#career">Career</a>
+          <a href="../../#contact">Contact</a>
+          <a href="../../public/Alexander-Lombardo-Resume.html">Resume</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap tool-page">
+      <h1>Ten years of a retailer, from its SEC filings</h1>
+      <p class="dek">Pick a company and a measure, then compare any two years. Every dollar figure links to the filing it came from.</p>
+      <noscript><p class="message">The charts need JavaScript. The same figures are in the <a href="filings-data.csv">data file</a>.</p></noscript>
+      <p class="message" id="failed" hidden>The charts could not load. The same figures are in the <a href="filings-data.csv">data file</a>.</p>
+      <div id="tool" hidden>
+        <div class="controls">
+          <label>Company<select id="company"></select></label>
+          <label>Measure<select id="measure"></select></label>
+          <label>Compare year ended<select id="from"></select></label>
+          <label>With year ended<select id="to"></select></label>
+        </div>
+        <section class="panel" aria-labelledby="chart-title">
+          <h2 id="chart-title"></h2>
+          <ol class="bars" id="bars"></ol>
+          <p class="note" id="chart-note"></p>
+        </section>
+        <h2>What changed</h2>
+        <p class="answer" id="summary" aria-live="polite"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Figures for the two years">
+          <table class="data">
+            <thead><tr><th scope="col">Year ended, $ millions</th><th scope="col" id="h-from"></th><th scope="col" id="h-to"></th><th scope="col">Change</th><th scope="col">Change, %</th></tr></thead>
+            <tbody id="lines"></tbody>
+          </table>
+        </div>
+      </div>
+      <h2>Where the numbers come from</h2>
+      <div class="prose">
+        <p>Figures come from the annual reports (10-Ks) each company files with the SEC. Where a company later restated a year, this page uses the most recent version, so it can differ from the original report. Fiscal years end around January for Target and Walmart, and around August for Costco.</p>
+        <p><a href="filings-data.csv" download>Download the data (CSV)</a> or <a href="https://github.com/alexander-lombardo/financial-analyst-project">see the original analysis tool on GitHub</a>.</p>
+        <p class="note">Independent study, not affiliated with these companies.</p>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
+    </footer>
+    <script src="filings.js"></script>
+  </body>
+</html>

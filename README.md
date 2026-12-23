@@ -10,6 +10,8 @@ Live at <https://alexanderhlombardo.com/>
 - `index.html`: home page (projects, writing, career, contact)
 - `writing/`: article list, articles, and `_template.html`
 - `projects/hotel-fpa/`: hotel profit case study, PDF report and Excel model
+- `projects/filings/`: interactive comparison of three retailers from SEC annual reports
+- `projects/options/`: option strategy calculator
 - `projects/underwriting-sample.html`: sample underwriting report
 - `stylesheets/styles.css`: styles shared by the home page, case study and writing
 - `brand/`: emblem, small logo, browser icon and share image, drawn by `tools/emblem.py`

@@ -87,6 +87,20 @@
         <p>I would ask the controller why shared costs ran $21,276 over budget. Then I would check demand by date with the revenue manager and target nights when a new booking would leave at least $65.75 after added costs without displacing a higher-paying guest.</p>
         <p>At $95 less $30 in costs, those 1,104 nights contribute $71,760. Raising the rate to <strong>$95.75</strong> would break even. At the original $65 margin, reaching budget would take 4,170 extra nights. Only 2,173 went unsold.</p>
 
+        <h2>Try your own numbers</h2>
+        <p>Change the extra nights, the rate or the cost to see whether December breaks even.</p>
+        <noscript><p>The calculator needs JavaScript. The Excel model has the same test.</p></noscript>
+        <form class="controls" id="breakeven" hidden>
+          <label>Extra nights sold<input type="number" id="be-nights" value="1104" min="0" max="2173" step="1" required></label>
+          <label>Rate per night ($)<input type="number" id="be-rate" value="95" min="0" max="1000" step="any" required></label>
+          <label>Cost per night ($)<input type="number" id="be-cost" value="30" min="0" max="1000" step="any" required></label>
+        </form>
+        <p class="message" id="be-message" role="status"></p>
+        <div class="panel" id="be-results" hidden>
+          <p class="answer" id="be-answer" aria-live="polite"></p>
+          <dl class="results" id="be-figures"></dl>
+        </div>
+
         <h2>Assumptions and limits</h2>
         <p>The model assumes all 166 rooms were available for 31 days, existing rates and fixed costs stayed the same, and extra guests added no food or beverage profit. Monthly totals cannot show which dates had demand or how much an extra stay would cost.</p>
         <p>I used SQL to reconcile 51 figures from a saved extract of the hotel’s December 2025 asset management report (sections II, IV and V). The Excel model includes 30 checks. The original report link returned “Access Denied,” so I could not compare the extract with the PDF. To test your own assumptions, change the yellow cells on the Break-even sheet.</p>
@@ -96,5 +110,6 @@
     <footer class="site-foot">
       <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
     </footer>
+    <script src="breakeven.js"></script>
   </body>
 </html>

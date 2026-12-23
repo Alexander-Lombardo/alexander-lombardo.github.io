@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How far must a stock move for an option to pay? | Alexander Lombardo</title>
+    <meta name="description" content="A calculator for seven option strategies: price, break-even, chance of profit and Greeks, using the Black-Scholes model.">
+    <link rel="canonical" href="https://alexanderhlombardo.com/projects/options/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alexanderhlombardo.com/projects/options/">
+    <meta property="og:title" content="How far must a stock move for an option to pay?">
+    <meta property="og:description" content="A calculator for seven option strategies: price, break-even, chance of profit and Greeks, using the Black-Scholes model.">
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
+    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../stylesheets/styles.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="../../"><img src="../../brand/logo-light.svg" alt="" width="52" height="52">Alexander Lombardo</a>
+        <nav aria-label="Main">
+          <a href="../../#projects" aria-current="location">Projects</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../#career">Career</a>
+          <a href="../../#contact">Contact</a>
+          <a href="../../public/Alexander-Lombardo-Resume.html">Resume</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap tool-page">
+      <h1>How far must a stock move for an option to pay?</h1>
+      <p class="dek">Choose a strategy and change the numbers. The calculator prices it with Black–Scholes and shows where it breaks even.</p>
+      <noscript><p class="message">The calculator needs JavaScript.</p></noscript>
+      <form class="controls" id="inputs">
+        <label>Strategy<select id="strategy"></select></label>
+        <label>Stock price ($)<input type="number" id="spot" value="100" min="1" step="any" required></label>
+        <span id="strikes"></span>
+        <label>Days to expiry<input type="number" id="days" value="45" min="1" max="1095" step="1" required></label>
+        <label>Volatility (% a year)<input type="number" id="vol" value="25" min="1" max="300" step="any" required></label>
+        <label>Interest rate (%)<input type="number" id="rate" value="4" min="0" max="20" step="any" required></label>
+      </form>
+      <p class="message" id="message" role="status"></p>
+      <div id="results" hidden>
+        <section class="panel">
+          <p class="answer" id="answer" aria-live="polite"></p>
+          <p class="note" id="about"></p>
+          <dl class="results" id="figures"></dl>
+          <div class="legend"><span>Profit or loss today</span><span class="b">Profit or loss at expiry</span></div>
+          <div id="chart"></div>
+          <p class="note" id="readout"></p>
+        </section>
+        <h2>Sensitivity</h2>
+        <div class="table-scroll"><table class="data greeks"><tbody id="greeks"></tbody></table></div>
+      </div>
+      <h2>What it assumes</h2>
+      <div class="prose">
+        <p>Example inputs, not live prices. The model assumes the option can only be exercised at expiry, the stock pays no dividend, and every strike has the same volatility. Fees are ignored. All amounts are per share; one US contract usually covers 100 shares.</p>
+        <p>The typical move is one standard deviation by expiry. The chance of profit follows from the inputs above. It is not a forecast.</p>
+        <p>The formulas match my <a href="https://github.com/alexander-lombardo/options-builder">pricing toolkit on GitHub</a>, which adds live option chains and Monte Carlo simulation. My research on real stocks is private and has been tested only through simulated (paper) trading.</p>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
+    </footer>
+    <script src="options.js"></script>
+  </body>
+</html>
