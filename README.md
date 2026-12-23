@@ -9,8 +9,9 @@ Live at <https://alexanderhlombardo.com/>
 
 - `index.html`: home page (projects, writing, career, contact)
 - `writing/`: article list, articles, and `_template.html`
-- `projects/`: sample underwriting report
-- `stylesheets/styles.css`: styles shared by the home page and writing
+- `projects/hotel-fpa/`: hotel profit case study, PDF report and Excel model
+- `projects/underwriting-sample.html`: sample underwriting report
+- `stylesheets/styles.css`: styles shared by the home page, case study and writing
 - `brand/logo.svg`: logo, also used as the browser icon
 - `public/`: published resume (HTML and PDF)
 
