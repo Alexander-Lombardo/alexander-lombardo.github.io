@@ -66,19 +66,19 @@ def options():
 
 
 def filings():
-    # One bar is one supermarket chain, highest to lowest; one row is 0.4 points of operating margin.
+    # One bar is one of the six largest grocers, highest to lowest; one row is 0.25 points of operating margin.
     margins = []
     for c in json.load(open("projects/filings/data.json"))["companies"]:
-        if c["general"]:
-            continue
-        i = next(i for i, e in enumerate(c["years"]) if "2025-07" <= e < "2026-07")
-        margins.append((c["values"]["opinc"][i] / c["values"]["revenue"][i] * 100, c["id"]))
-    assert len(margins) == 9
+        if c["leader"]:
+            i = next(i for i, e in enumerate(c["years"]) if "2025-07" <= e < "2026-07")
+            margins.append((c["values"]["opinc"][i] / c["values"]["revenue"][i] * 100, c["id"]))
+    assert len(margins) == 6
     cells = {}
     for i, (margin, name) in enumerate(sorted(margins, reverse=True)):
-        for n in range(max(1, round(abs(margin) / .4))):
-            for c in range(3):
-                cells[1 + i * 4 + c, 20 - n if margin > 0 else 21 + n] = "b" if name == "KR" else "w"
+        print(name, round(margin, 2))
+        for n in range(round(margin / .25)):
+            for c in range(5):
+                cells[1 + i * 6 + c, 31 - n] = "b" if name == "KR" else "w"
     save("filings", 37, 34, cells)
 
 

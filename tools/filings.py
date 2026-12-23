@@ -8,7 +8,12 @@ CHAINS = [("WMT", "Walmart", 104169), ("COST", "Costco", 909832), ("KR", "Kroger
           ("SFM", "Sprouts", 1575515), ("IMKTA", "Ingles", 50493), ("WMK", "Weis Markets", 105418),
           ("GO", "Grocery Outlet", 1771515), ("VLGEA", "Village (ShopRite)", 103595), ("NGVC", "Natural Grocers", 1547459)]
 CONTRACT = "RevenueFromContractWithCustomerExcludingAssessedTax"
-GENERAL = {"WMT", "COST", "BJ"}  # sell much more than groceries
+# The industry sample: the five largest shares of US food and beverage spending (Numerator, year to September 2026)
+# plus Ahold Delhaize USA, the next-largest supermarket company by US sales (NRF Top 100 Retailers 2026)
+LEADERS = {"WMT", "COST", "KR", "ACI", "PUSH", "AD"}
+# Ahold Delhaize files in Europe. US segment, $ millions, from page 12 of this PDF
+AHOLD = "https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf"
+AHOLD_YEARS = {"2023-01-01": (57959, 2733), "2023-12-31": (59055, 2210), "2024-12-29": (58639, 2392), "2025-12-28": (59830, 2566)}
 LINES = [  # key, label, tags in order of preference, exceptions by company
     ("revenue", "Revenue", [CONTRACT, "Revenues", "SalesRevenueNet"], {"WMT": ["Revenues"], "PUSH": ["Revenues"], "IMKTA": ["Revenues"]}),
     ("cogs", "Cost of sales", ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
@@ -64,7 +69,7 @@ for ticker, name, cik in CHAINS:
                 data["inv"][end] = (value - reserve[end][0], filing, filed)
     ends = sorted(data["revenue"])[-10:]
     get = lambda key, i: [data[key][e][i] if e in data[key] else None for e in ends]
-    company = {"id": ticker, "name": name, "general": ticker in GENERAL, "cik": cik, "years": ends,
+    company = {"id": ticker, "name": name, "leader": ticker in LEADERS, "cik": cik, "years": ends,
                "values": {k: [None if v is None else round(v / 1e6, 3) for v in get(k, 0)] for k, *_ in LINES},
                "filings": {k: get(k, 1) for k, *_ in LINES}}
     out["companies"].append(company)
@@ -72,8 +77,15 @@ for ticker, name, cik in CHAINS:
         rows += [[name, e, label, v, f] for e, v, f in zip(ends, company["values"][key], company["filings"][key]) if v is not None]
     print(name, ends[0], ends[-1], len(ends), {k: v.count(None) for k, v in company["values"].items() if None in v})
 
+ends = list(AHOLD_YEARS)
+values = {k: [None] * len(ends) for k, *_ in LINES}
+values["revenue"], values["opinc"] = ([v[i] for v in AHOLD_YEARS.values()] for i in (0, 1))
+out["companies"].append({"id": "AD", "name": "Ahold Delhaize USA", "leader": True, "years": ends, "values": values,
+                         "filings": {k: [AHOLD if v is not None else None for v in values[k]] for k in values}})
+rows += [["Ahold Delhaize USA", e, label, values[k][i], AHOLD] for k, label, *_ in LINES for i, e in enumerate(ends) if values[k][i] is not None]
+
 Path("projects/filings/data.json").write_text(json.dumps(out, separators=(",", ":")))
 with open("projects/filings/filings-data.csv", "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
-    w.writerow(["company", "year_end", "line", "usd_millions", "sec_accession"])
+    w.writerow(["company", "year_end", "line", "usd_millions", "source"])
     w.writerows(rows)

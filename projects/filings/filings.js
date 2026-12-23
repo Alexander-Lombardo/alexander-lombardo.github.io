@@ -9,13 +9,14 @@
   // A fiscal year is named for the calendar year in which most of it falls
   const fiscal = e => +e.slice(0, 4) - (+e.slice(5, 7) < 7 ? 1 : 0);
   const ratio = (a, b) => a === null || b === null ? null : a / b;
+  const share = (a, b) => a === null ? null : a / b * 100;
   const MEASURES = {
-    operating: ['Operating margin', v => ratio(v.opinc, v.revenue) * 100, percent, 'Share of revenue left after running the business, before interest and tax. One-off charges count, so a single bad year can mislead.'],
-    net: ['Net margin', v => ratio(v.net, v.revenue) * 100, percent, 'Share of revenue left as profit for shareholders. One-off items count, and Publix’s figure moves with its stock investments.'],
-    gross: ['Gross margin', v => (1 - ratio(v.cogs, v.revenue)) * 100, percent, 'Share of revenue left after the cost of goods. Chains define that cost differently, so treat this as a rough comparison.'],
+    operating: ['Operating margin', v => share(v.opinc, v.revenue), percent, 'Share of revenue left after running the business, before interest and tax. One-off charges count, so a single bad year can mislead.'],
+    net: ['Net margin', v => share(v.net, v.revenue), percent, 'Share of revenue left as profit for shareholders. One-off items count, and Publix’s figure moves with its stock investments.'],
+    gross: ['Gross margin', v => v.cogs === null ? null : 100 - share(v.cogs, v.revenue), percent, 'Share of revenue left after the cost of goods. Chains define that cost differently, so treat this as a rough comparison.'],
     revenue: ['Revenue', v => v.revenue, dollars, 'Total revenue. Walmart, Costco and BJ’s also sell a lot besides groceries.'],
     growth: ['Revenue growth', (v, p) => p ? (v.revenue / p.revenue - 1) * 100 : null, percent, 'Change from the year before. Some fiscal years have 53 weeks, which adds about 2%.'],
-    fcf: ['Free cash flow', v => v.cfo - v.capex, dollars, 'Cash from operations less capital spending.'],
+    fcf: ['Free cash flow', v => v.cfo === null || v.capex === null ? null : v.cfo - v.capex, dollars, 'Cash from operations less capital spending.'],
     days: ['Days of inventory', v => { const r = ratio(v.inv, v.cogs); return r === null ? null : r * 365; }, x => x.toFixed(0), 'Year-end inventory divided by average daily cost of sales. Lower means goods sell faster.'],
     current: ['Current ratio', v => ratio(v.ca, v.cl), x => x.toFixed(2), 'Current assets divided by current liabilities. Grocers can run below 1 because goods often sell before suppliers are paid.']
   };
@@ -24,15 +25,15 @@
   const scale = vals => { const v = vals.filter(x => x !== null), hi = Math.max(0, ...v), lo = Math.min(0, ...v); return { hi, lo, span: hi - lo || 1 }; };
 
   $('measure').innerHTML = Object.entries(MEASURES).map(([k, m]) => `<option value="${k}">${m[0]}</option>`).join('');
-  const group = (label, general) => `<optgroup label="${label}">${data.companies.filter(c => c.general === general).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`;
-  $('company').innerHTML = group('Supermarkets', false) + group('Walmart and clubs', true);
+  const group = (label, leader) => `<optgroup label="${label}">${data.companies.filter(c => c.leader === leader).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`;
+  $('company').innerHTML = group('Largest', true) + group('Regional and specialty', false);
   $('company').value = 'KR';
-  const complete = [...new Set(data.companies.flatMap(c => c.years.map(fiscal)))].filter(y => data.companies.every(c => c.years.some(e => fiscal(e) === y))).sort((a, b) => b - a);
+  const complete = [...new Set(data.companies.flatMap(c => c.years.map(fiscal)))].filter(y => data.companies.every(c => c.id === 'AD' || c.years.some(e => fiscal(e) === y))).sort((a, b) => b - a);
   $('fiscal').innerHTML = complete.map(y => `<option>${y}</option>`).join('');
 
   function drawRank() {
     const [name, calc, show, about] = MEASURES[$('measure').value], y = +$('fiscal').value;
-    const list = data.companies.filter(c => !c.general || $('group').value === 'all').map(c => { const i = c.years.findIndex(e => fiscal(e) === y); return { c, end: c.years[i], v: value(c, i, calc) }; })
+    const list = data.companies.filter(c => c.leader || $('group').value === 'all').map(c => { const i = c.years.findIndex(e => fiscal(e) === y); return { c, end: c.years[i], v: value(c, i, calc) }; })
       .sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
     const known = list.filter(r => r.v !== null), s = scale(list.map(r => r.v));
     $('rank-title').textContent = `${name}, fiscal ${y}`;
@@ -57,7 +58,7 @@
     const a = row(c, from), b = row(c, to), amount = x => '$' + Math.abs(x).toLocaleString('en-US', { maximumFractionDigits: 0 });
     const link = (k, i) => {
       const x = c.values[k][i], acc = c.filings[k][i];
-      return x === null ? 'No data' : `<a href="https://www.sec.gov/Archives/edgar/data/${c.cik}/${acc.replaceAll('-', '')}/${acc}-index.htm">${minus(x, amount(x))}</a>`;
+      return x === null ? 'No data' : `<a href="${acc.startsWith('http') ? acc : `https://www.sec.gov/Archives/edgar/data/${c.cik}/${acc.replaceAll('-', '')}/${acc}-index.htm`}">${minus(x, amount(x))}</a>`;
     };
     $('h-from').textContent = month(c.years[from]); $('h-to').textContent = month(c.years[to]);
     $('lines').innerHTML = data.lines.map(([k, n]) => {

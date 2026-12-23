@@ -1,4 +1,4 @@
-company,year_end,line,usd_millions,sec_accession
+company,year_end,line,usd_millions,source
 Walmart,2017-01-31,Revenue,485873.0,0000104169-19-000016
 Walmart,2018-01-31,Revenue,500343.0,0000104169-20-000011
 Walmart,2019-01-31,Revenue,514405.0,0000104169-21-000033
@@ -1064,3 +1064,11 @@ Natural Grocers,2023-09-30,Current liabilities,154.029,0001437749-24-037351
 Natural Grocers,2024-09-30,Current liabilities,164.13,0001437749-25-037556
 Natural Grocers,2025-09-30,Current liabilities,158.783,0001437749-26-039368
 Natural Grocers,2026-09-30,Current liabilities,174.206,0001437749-26-039368
+Ahold Delhaize USA,2023-01-01,Revenue,57959,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2023-12-31,Revenue,59055,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2024-12-29,Revenue,58639,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2025-12-28,Revenue,59830,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2023-01-01,Operating income,2733,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2023-12-31,Operating income,2210,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2024-12-29,Operating income,2392,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
+Ahold Delhaize USA,2025-12-28,Operating income,2566,https://media.aholddelhaize.com/media/ujhbqgnt/performance-review-annual-report-2025.pdf
