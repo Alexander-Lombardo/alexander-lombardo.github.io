@@ -174,6 +174,7 @@ figcaption{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.45}
 .controls label{display:grid;gap:6px;color:var(--muted);font-size:15px}
 .controls input,.controls select{width:150px;height:44px;padding:0 12px;border:1px solid #6b727d;border-radius:0;background:var(--panel);color:var(--ink);font:400 17px var(--sans);color-scheme:dark}
 .controls select{width:190px}
+.controls #group{width:236px}
 .message{margin:16px 0 0;color:#ffb38a}
 .message:empty{display:none}
 .panel{margin-top:32px;padding:28px;background:var(--panel)}
@@ -220,7 +221,7 @@ figcaption{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.45}
 @media (max-width:620px){
   .tool-page{padding-block:44px 64px}
   .controls label{flex:1 1 40%}
-  .controls input,.controls select{width:100%}
+  .controls input,.controls select,.controls #group{width:100%}
   .panel{padding:20px 16px}
   .rank button{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
   .rank .track{grid-column:1/-1;grid-row:2;height:14px}

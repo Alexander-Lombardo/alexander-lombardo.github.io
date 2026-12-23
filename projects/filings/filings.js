@@ -13,7 +13,7 @@
     operating: ['Operating margin', v => ratio(v.opinc, v.revenue) * 100, percent, 'Share of revenue left after running the business, before interest and tax. One-off charges count, so a single bad year can mislead.'],
     net: ['Net margin', v => ratio(v.net, v.revenue) * 100, percent, 'Share of revenue left as profit for shareholders. One-off items count, and Publix’s figure moves with its stock investments.'],
     gross: ['Gross margin', v => (1 - ratio(v.cogs, v.revenue)) * 100, percent, 'Share of revenue left after the cost of goods. Chains define that cost differently, so treat this as a rough comparison.'],
-    revenue: ['Revenue', v => v.revenue, dollars, 'Total revenue. Walmart, Target, Costco and BJ’s also sell a lot besides groceries.'],
+    revenue: ['Revenue', v => v.revenue, dollars, 'Total revenue. Walmart, Costco and BJ’s also sell a lot besides groceries.'],
     growth: ['Revenue growth', (v, p) => p ? (v.revenue / p.revenue - 1) * 100 : null, percent, 'Change from the year before. Some fiscal years have 53 weeks, which adds about 2%.'],
     fcf: ['Free cash flow', v => v.cfo - v.capex, dollars, 'Cash from operations less capital spending.'],
     days: ['Days of inventory', v => { const r = ratio(v.inv, v.cogs); return r === null ? null : r * 365; }, x => x.toFixed(0), 'Year-end inventory divided by average daily cost of sales. Lower means goods sell faster.'],
@@ -24,14 +24,15 @@
   const scale = vals => { const v = vals.filter(x => x !== null), hi = Math.max(0, ...v), lo = Math.min(0, ...v); return { hi, lo, span: hi - lo || 1 }; };
 
   $('measure').innerHTML = Object.entries(MEASURES).map(([k, m]) => `<option value="${k}">${m[0]}</option>`).join('');
-  $('company').innerHTML = data.companies.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  const group = (label, general) => `<optgroup label="${label}">${data.companies.filter(c => c.general === general).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`;
+  $('company').innerHTML = group('Supermarkets', false) + group('Walmart and clubs', true);
   $('company').value = 'KR';
   const complete = [...new Set(data.companies.flatMap(c => c.years.map(fiscal)))].filter(y => data.companies.every(c => c.years.some(e => fiscal(e) === y))).sort((a, b) => b - a);
   $('fiscal').innerHTML = complete.map(y => `<option>${y}</option>`).join('');
 
   function drawRank() {
     const [name, calc, show, about] = MEASURES[$('measure').value], y = +$('fiscal').value;
-    const list = data.companies.map(c => { const i = c.years.findIndex(e => fiscal(e) === y); return { c, end: c.years[i], v: value(c, i, calc) }; })
+    const list = data.companies.filter(c => !c.general || $('group').value === 'all').map(c => { const i = c.years.findIndex(e => fiscal(e) === y); return { c, end: c.years[i], v: value(c, i, calc) }; })
       .sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
     const known = list.filter(r => r.v !== null), s = scale(list.map(r => r.v));
     $('rank-title').textContent = `${name}, fiscal ${y}`;
@@ -77,7 +78,7 @@
   $('company').onchange = () => pick($('company').value);
   $('rank').onclick = e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.id); $('rank').querySelector(`[data-id="${b.dataset.id}"]`).focus(); } };
   $('measure').onchange = () => { drawRank(); drawChain(); };
-  $('fiscal').onchange = drawRank;
+  $('fiscal').onchange = $('group').onchange = drawRank;
   $('from').onchange = $('to').onchange = drawChain;
   setYears(); drawRank(); drawChain(); $('tool').hidden = false;
 })().catch(() => { document.getElementById('failed').hidden = false; });

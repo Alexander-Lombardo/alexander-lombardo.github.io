@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Which grocery chains make the most money? | Alexander Lombardo</title>
-    <meta name="description" content="Compare 13 US grocery chains on margins, growth, cash flow and inventory, using their SEC annual reports. Every dollar figure links to its filing.">
+    <meta name="description" content="Compare US grocery chains on margins, growth, cash flow and inventory, using their SEC annual reports. Every dollar figure links to its filing.">
     <link rel="canonical" href="https://alexanderhlombardo.com/projects/filings/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alexanderhlombardo.com/projects/filings/">
     <meta property="og:title" content="Which grocery chains make the most money?">
-    <meta property="og:description" content="Compare 13 US grocery chains on margins, growth, cash flow and inventory, using their SEC annual reports. Every dollar figure links to its filing.">
+    <meta property="og:description" content="Compare US grocery chains on margins, growth, cash flow and inventory, using their SEC annual reports. Every dollar figure links to its filing.">
     <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
     <meta property="og:image" content="https://alexanderhlombardo.com/brand/share.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -35,19 +35,21 @@
     </header>
     <main id="main" class="wrap tool-page">
       <h1>Which grocery chains make the most money?</h1>
-      <p class="dek">Thirteen US chains, compared using the annual reports they file with the SEC. Choose a measure and a year, then select a chain to see its history.</p>
+      <p class="dek">Nine US supermarket chains, compared using the annual reports they file with the SEC. Add Walmart and the warehouse clubs, or select a chain to see its history.</p>
       <noscript><p class="message">The charts need JavaScript. The same figures are in the <a href="filings-data.csv">data file</a>.</p></noscript>
       <p class="message" id="failed" hidden>The charts could not load. The same figures are in the <a href="filings-data.csv">data file</a>.</p>
       <div id="tool" hidden>
         <div class="controls">
           <label>Measure<select id="measure"></select></label>
           <label>Fiscal year<select id="fiscal"></select></label>
+          <label>Chains<select id="group"><option value="grocers">Supermarkets</option><option value="all">Add Walmart and clubs</option></select></label>
         </div>
         <section class="panel" aria-labelledby="rank-title">
           <h2 id="rank-title"></h2>
           <p class="note" id="rank-note"></p>
           <ol class="rank" id="rank"></ol>
           <p id="rank-summary" aria-live="polite"></p>
+          <p class="note">Aldi and Trader Joe’s are not ranked because they are private and do not publish their profits.</p>
         </section>
 
         <h2>One chain over time</h2>
@@ -71,8 +73,8 @@
 
       <h2>Who is included</h2>
       <div class="prose">
-        <p>The list covers large and regional US chains that file annual reports (10-Ks) with the SEC. Aldi, Trader Joe’s, H-E-B, Wegmans and Meijer are private and do not publish theirs. Amazon does not report Whole Foods’ profit separately. The owner of Food Lion, Stop &amp; Shop and Giant reports in Europe under different accounting rules.</p>
-        <p>Walmart, Target, Costco and BJ’s sell much more than groceries, and their figures cover the whole company.</p>
+        <p>The list covers large and regional US chains that file annual reports (10-Ks) with the SEC. Aldi, Trader Joe’s, H-E-B, Wegmans and Meijer are private and do not publish theirs, so any profit figure for them would be a guess. Amazon does not report Whole Foods’ profit separately. The owner of Food Lion, Stop &amp; Shop and Giant reports in Europe under different accounting rules.</p>
+        <p>Walmart, Costco and BJ’s are optional because they sell much more than groceries, and their figures cover the whole company. Target is left out because food is a minority of its sales.</p>
       </div>
       <h2>Where the numbers come from</h2>
       <div class="prose">

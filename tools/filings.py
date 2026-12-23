@@ -3,11 +3,12 @@ Pass a folder of saved facts-TICKER.json files to skip the download."""
 import csv, datetime, json, sys, urllib.request
 from pathlib import Path
 
-CHAINS = [("WMT", "Walmart", 104169), ("COST", "Costco", 909832), ("KR", "Kroger", 56873), ("TGT", "Target", 27419),
+CHAINS = [("WMT", "Walmart", 104169), ("COST", "Costco", 909832), ("KR", "Kroger", 56873),
           ("ACI", "Albertsons", 1646972), ("PUSH", "Publix", 81061), ("BJ", "BJ’s Wholesale Club", 1531152),
           ("SFM", "Sprouts", 1575515), ("IMKTA", "Ingles", 50493), ("WMK", "Weis Markets", 105418),
           ("GO", "Grocery Outlet", 1771515), ("VLGEA", "Village (ShopRite)", 103595), ("NGVC", "Natural Grocers", 1547459)]
 CONTRACT = "RevenueFromContractWithCustomerExcludingAssessedTax"
+GENERAL = {"WMT", "COST", "BJ"}  # sell much more than groceries
 LINES = [  # key, label, tags in order of preference, exceptions by company
     ("revenue", "Revenue", [CONTRACT, "Revenues", "SalesRevenueNet"], {"WMT": ["Revenues"], "PUSH": ["Revenues"], "IMKTA": ["Revenues"]}),
     ("cogs", "Cost of sales", ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization",
@@ -63,7 +64,7 @@ for ticker, name, cik in CHAINS:
                 data["inv"][end] = (value - reserve[end][0], filing, filed)
     ends = sorted(data["revenue"])[-10:]
     get = lambda key, i: [data[key][e][i] if e in data[key] else None for e in ends]
-    company = {"id": ticker, "name": name, "cik": cik, "years": ends,
+    company = {"id": ticker, "name": name, "general": ticker in GENERAL, "cik": cik, "years": ends,
                "values": {k: [None if v is None else round(v / 1e6, 3) for v in get(k, 0)] for k, *_ in LINES},
                "filings": {k: get(k, 1) for k, *_ in LINES}}
     out["companies"].append(company)
