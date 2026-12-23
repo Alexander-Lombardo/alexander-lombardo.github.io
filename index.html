@@ -2,172 +2,127 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Alexander Lombardo | Finance Portfolio</title>
-    <meta name="description" content="Alexander Lombardo — master's student in quantitative finance building financial analysis, reporting, underwriting, and options research tools.">
+    <meta name="description" content="Financial analysis, reporting, underwriting and options research by Alexander Lombardo, a master's student in quantitative finance.">
+    <link rel="canonical" href="https://alexanderhlombardo.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alexanderhlombardo.com/">
     <meta property="og:title" content="Alexander Lombardo | Finance Portfolio">
-    <meta property="og:description" content="Master's student in quantitative finance building financial analysis, reporting, underwriting, and options research tools.">
+    <meta property="og:description" content="Financial analysis, reporting, underwriting and options research by Alexander Lombardo, a master's student in quantitative finance.">
+    <link rel="icon" type="image/svg+xml" href="brand/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
     <link rel="stylesheet" href="stylesheets/styles.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700">
   </head>
   <body>
-    <div class="wrapper">
-      <header>
-        <h1>Alexander Lombardo</h1>
-        <p>Finance &middot; Quantitative Finance &amp; Financial Analysis</p>
-        <nav>
-          <a href="#about">About</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="./"><img src="brand/logo.svg" alt="" width="36" height="36">Alexander Lombardo</a>
+        <nav aria-label="Main">
           <a href="#projects">Projects</a>
-          <a href="#writing">Writing</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
+          <a href="writing/">Writing</a>
+          <a href="#career">Career</a>
           <a href="#contact">Contact</a>
           <a href="public/Alexander-Lombardo-Resume.html">Resume</a>
         </nav>
-        <p class="view">
-          <a href="https://github.com/alexander-lombardo">View My GitHub Profile</a>
-        </p>
-      </header>
-
-      <section>
-        <h2 id="about">About Me</h2>
-        <p>
-          I am a master's student in Quantitative Finance and Insurance at the University
-          of Turin and a finance graduate of the University at Albany (B.S., cum laude).
-          I build financial analysis and reporting tools: I design the analytical logic and
-          the data structure, build the tooling, and validate every output against source
-          data.
-        </p>
-        <p>
-          My work centers on financial statement analysis, real estate underwriting, options
-          pricing, and reporting automation &mdash; taking a manual, repetitive analysis and
-          turning it into a documented workflow that produces the same answer every time. I
-          am interested in analyst roles in reporting, planning, risk, and investment analysis.
-        </p>
-        <p>
-          Authorized to work in the United States and the European Union. Open to remote
-          roles and relocation.
-        </p>
-
-        <h2 id="projects">Analytical Projects</h2>
-
-        <h3>Financial Reporting Automation Tool</h3>
-        <p>Turns a company's SEC filings into financial trend analysis, interactive charts,
-          and presentation-ready reports, with every figure traceable to its source filing.
-          Built in Python.</p>
-        <p><a href="https://github.com/alexander-lombardo/financial-analyst-project" class="button">View on GitHub</a></p>
-
-        <h3>Multifamily Investment Underwriting Model</h3>
-        <p>Give it one listing link for a small apartment building and it produces a one-page
-          Deal Check: the operating statement, financing, ten years of after-tax cash flow,
-          the return compared with a required return built from that property's own risks,
-          and the highest price at which the deal still works. Built in Python, with the
-          arithmetic covered by tests. Source code is private; a methodology walkthrough is
-          available on request.</p>
-        <pre class="command"><code>python deal.py \
-  "https://www.realtor.com/.../132-4th-Ave_Albany_NY_12202"</code></pre>
-        <p class="actions"><a href="projects/underwriting-sample.html" class="button">View the Deal Check It Produced</a>
-          <a href="projects/underwriting-sample.pdf" class="button">Download as PDF</a>
-          <a href="mailto:alexander.h.lombardo@gmail.com?subject=Underwriting%20model%20walkthrough" class="button">Request a Walkthrough</a></p>
-
-        <h3>Options Research and Pricing Tools</h3>
-        <p>A set of tools for researching listed options before any position is taken,
-          tested through simulated (paper) trading.</p>
-        <ul>
-          <li>Pulls option chains and quotes from a brokerage market-data API and company fundamentals from SEC EDGAR</li>
-          <li>Compares implied volatility with realized volatility, and prices the same idea across several expiries to show the move needed to break even against how often that move has occurred</li>
-          <li>Runs a daily rule-based scan of about 2,000 listed stocks and ETFs to flag candidates for review</li>
-          <li>Every position starts from a written thesis with an exit rule, and results are judged against conditions set in advance: sample size, return after fees, drawdown limit, exit-rule adherence, and a benchmark comparison</li>
-          <li>Black-Scholes pricing, Greeks, Monte Carlo simulation, and strategy templates are public in the pricing toolkit below</li>
-        </ul>
-        <p class="note">Research code is private. Results are tracked in simulated (paper)
-          trading; nothing here is investment advice.</p>
-        <p><a href="https://github.com/alexander-lombardo/options-builder" class="button">View the Pricing Toolkit on GitHub</a></p>
-
-        <h3>Other Work</h3>
-        <p><strong>Language Learning Platform.</strong> Browser-based courses in six languages,
-          with flashcards, exercises, pronunciation audio, and progress saved locally. Built
-          with JavaScript, HTML, and CSS.</p>
-        <p class="actions"><a href="/languages/" class="button">Open the Live Demo</a>
-          <a href="https://github.com/alexander-lombardo/languages" class="button">View on GitHub</a></p>
-
-        <h2 id="writing">Writing</h2>
-
-        <h3>In one quarter, Micron earned almost as much as it did from 2015 to 2025 combined. Why is the stock down a third?</h3>
-        <p class="note">December 19, 2026</p>
-        <p>A memory-chip maker that sold its product below cost in 2023 now keeps 87 cents of
-          every dollar. The history of the memory business, the numbers from Micron's SEC
-          filings, and the case on both sides of whether it lasts.</p>
-        <p><a href="writing/micron-record-quarter.html" class="button">Read the Article</a></p>
-
-        <h2 id="skills">Skills</h2>
-
-        <h3>Financial Analysis</h3>
-        <ul>
-          <li>Financial statement analysis</li>
-          <li>Variance analysis and ratio analysis</li>
-          <li>SEC filings (10-K, 10-Q) and XBRL data structures</li>
-          <li>Cash flow analysis and the DuPont framework</li>
-          <li>Liquidity and solvency metrics</li>
-          <li>Real estate underwriting: NOI, DSCR, cap rate, IRR</li>
-          <li>Options pricing: Black-Scholes, Greeks, implied volatility</li>
-          <li>GAAP fundamentals</li>
-        </ul>
-
-        <h3>Tools</h3>
-        <ul>
-          <li>Microsoft Excel (advanced)</li>
-          <li>Microsoft Office Suite and PowerPoint</li>
-          <li>Data visualization</li>
-          <li>Git and GitHub workflows</li>
-          <li>Working familiarity with Python for data analysis</li>
-        </ul>
-
-        <h3>Process</h3>
-        <ul>
-          <li>Reporting automation</li>
-          <li>Workflow design</li>
-          <li>Data extraction and validation</li>
-          <li>Standardized reporting</li>
-        </ul>
-
-        <h3>Languages</h3>
-        <ul>
-          <li>Spanish &mdash; intermediate</li>
-        </ul>
-
-        <h2 id="education">Education</h2>
-        <h3>University of Turin (Universit&agrave; degli Studi di Torino)</h3>
-        <p>
-          Master's degree in Quantitative Finance and Insurance, taught in English<br>
-          2026 to present
-        </p>
-        <h3>University at Albany, State University of New York</h3>
-        <p>
-          Bachelor of Science in Business Administration, Finance Concentration<br>
-          Graduated cum laude (GPA: 3.33/4.0) — December 2021
-        </p>
-
-        <h2 id="contact">Contact</h2>
-        <p>I'm always interested in discussing new projects and opportunities.</p>
-        <p>Authorized to work in the United States and the European Union. Open to remote roles and relocation.</p>
-        <ul class="contact-links">
-          <li><a href="https://github.com/alexander-lombardo">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a></li>
-          <li><a href="mailto:alexander.h.lombardo@gmail.com">Email</a></li>
-        </ul>
-        <p>
-          <a href="public/Alexander-Lombardo-Resume.html" class="button">View Resume</a>
-        </p>
+      </div>
+    </header>
+    <main id="main">
+      <section class="intro" id="about">
+        <div class="wrap">
+          <h1>Financial analysis you can trace back to the source</h1>
+          <div>
+            <p>I'm Alexander Lombardo, a master's student in Quantitative Finance and Insurance at the University of Turin. I design the analytical logic, build the tooling, and validate every output against source data.</p>
+            <p>Authorized to work in the US and EU. Open to remote roles and relocation.</p>
+            <p class="actions"><a class="button" href="public/Alexander-Lombardo-Resume.html">View resume</a> <a class="button quiet" href="#contact">Get in touch</a></p>
+          </div>
+        </div>
       </section>
 
-      <footer>
-        <p><small>Theme inspired by <a href="https://github.com/orderedlist/minimal">Minimal</a></small></p>
-      </footer>
-    </div>
-    <script src="javascripts/scale.fix.js"></script>
+      <section class="section" id="projects">
+        <div class="wrap">
+          <h2>Projects</h2>
+          <article class="split">
+            <div>
+              <h3>Multifamily Investment Underwriting Model</h3>
+              <p class="question">What is the most you should pay for this building?</p>
+              <p>Give it one listing link for a small apartment building and it produces a one-page Deal Check: operating statement, financing, ten years of after-tax cash flow, and a required return built from that property's own risks.</p>
+              <dl class="figures">
+                <div><dt>Asking price</dt><dd>$224,900</dd></div>
+                <div><dt>Maximum offer</dt><dd>$266,300</dd></div>
+                <div><dt>Required return</dt><dd>14.25%</dd></div>
+              </dl>
+              <p class="note">Sample: 132 4th Ave, Albany, NY. An estimate from listing data and stated assumptions. Built in Python, with the arithmetic covered by tests. Source code is private; a methodology walkthrough is available on request.</p>
+              <p class="actions"><a class="button" href="projects/underwriting-sample.html">Read the Deal Check</a> <a class="button quiet" href="projects/underwriting-sample.pdf">PDF</a> <a class="button quiet" href="mailto:alexander.h.lombardo@gmail.com?subject=Underwriting%20model%20walkthrough">Request a walkthrough</a></p>
+            </div>
+            <a class="sheet" href="projects/underwriting-sample.html"><img src="projects/deal-check-preview.png" alt="Top of the Deal Check report for 132 4th Ave, showing the verdict, key figures and operating statement" width="1075" height="1400"></a>
+          </article>
+
+          <div class="pair">
+            <article>
+              <h3>Financial Reporting Automation Tool</h3>
+              <p class="question">How has this company really performed, and where does each number come from?</p>
+              <p>Turns a company's 10-K and 10-Q filings into variance analysis, margin trends and liquidity measures, with every figure traceable to its source filing. It produces 24 interactive charts, flags risks, and exports a management presentation. Built in Python.</p>
+              <p class="actions"><a class="button quiet" href="https://github.com/alexander-lombardo/financial-analyst-project">View on GitHub</a></p>
+            </article>
+            <article>
+              <h3>Options Research and Pricing Tools</h3>
+              <p class="question">How far must the stock move to break even, and how often has it?</p>
+              <p>Compares implied with realized volatility across expiries and scans about 2,000 stocks and ETFs daily. Every position starts from a written thesis with an exit rule, and results are judged against conditions set in advance.</p>
+              <p class="note">Tested through simulated (paper) trading. Research code is private; the pricing toolkit, with Black-Scholes, Greeks and Monte Carlo simulation, is public.</p>
+              <p class="actions"><a class="button quiet" href="https://github.com/alexander-lombardo/options-builder">View the pricing toolkit</a></p>
+            </article>
+          </div>
+          <p class="other"><strong>Also:</strong> a language learning platform with browser-based courses in six languages. <a href="/languages/">Open the demo</a> or <a href="https://github.com/alexander-lombardo/languages">view it on GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section class="section" id="writing">
+        <div class="wrap">
+          <h2>Writing</h2>
+          <p class="lede">Researched articles on companies and markets, built from public filings.</p>
+          <article class="split">
+            <a class="chart" href="writing/micron-record-quarter.html"><img src="writing/images/chart1-revenue-margin.png" alt="Micron's quarterly revenue rising to $63.6 billion, above its gross margin rising to 87%" width="2000" height="1530" loading="lazy"></a>
+            <div>
+              <time datetime="2026-12-19">December 19, 2026</time>
+              <h3>In one quarter, Micron earned almost as much as it did from 2015 to 2025 combined. Why is the stock down a third?</h3>
+              <p>The history of the memory business, the numbers from Micron's SEC filings, and the case on both sides of whether it lasts.</p>
+              <p class="actions"><a class="button" href="writing/micron-record-quarter.html">Read the article</a> <a class="button quiet" href="writing/">All writing</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="career">
+        <div class="wrap">
+          <h2>Career</h2>
+          <p class="lede">Interested in analyst roles in reporting, planning, risk and investment analysis.</p>
+          <ol class="timeline" id="education">
+            <li><span class="when">2026 to present<br>Turin, Italy</span><div><h3>University of Turin</h3><p>Master's degree in Quantitative Finance and Insurance, taught in English</p></div></li>
+            <li><span class="when">Jul 2025 to Oct 2026<br>Clifton Park, NY</span><div><h3>Front Desk Associate, Hilton Garden Inn</h3><p>Processed guest payments and reconciled daily transaction reports, resolving discrepancies before close. Managed reservations and guest accounts with a high standard of data accuracy.</p></div></li>
+            <li><span class="when">December 2021<br>Albany, NY</span><div><h3>University at Albany, State University of New York</h3><p>B.S. in Business Administration, Finance Concentration. Graduated cum laude (GPA 3.33/4.0).</p></div></li>
+          </ol>
+          <div class="skills" id="skills">
+            <div><h3>Analysis</h3><p>Financial statements, variance and ratio analysis, cash flow, DuPont, real estate underwriting, options pricing, GAAP fundamentals</p></div>
+            <div><h3>Tools</h3><p>Microsoft Excel (advanced), PowerPoint, SEC filings and XBRL, data visualization, Git, working familiarity with Python</p></div>
+            <div><h3>Process</h3><p>Reporting automation, workflow design, data extraction and validation. Spanish, intermediate.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="wrap">
+          <h2>Contact</h2>
+          <p class="lede">I'm always interested in discussing new projects and opportunities.</p>
+          <p class="actions"><a class="button" href="mailto:alexander.h.lombardo@gmail.com">Email me</a> <a class="button quiet" href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a> <a class="button quiet" href="https://github.com/alexander-lombardo">GitHub</a> <a class="button quiet" href="public/Alexander-Lombardo-Resume.pdf">Resume (PDF)</a></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
+    </footer>
   </body>
 </html>

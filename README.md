@@ -7,10 +7,19 @@ Live at <https://alexanderhlombardo.com/>
 
 ## Structure
 
-- `index.html` — the whole site (single page, section anchors)
-- `stylesheets/styles.css` — hand-written styles, inspired by [Minimal](https://github.com/orderedlist/minimal)
-- `javascripts/scale.fix.js` — mobile viewport scaling fix
-- `public/` — published resume (HTML and PDF)
+- `index.html`: home page (projects, writing, career, contact)
+- `writing/`: article list, articles, and `_template.html`
+- `projects/`: sample underwriting report
+- `stylesheets/styles.css`: styles shared by the home page and writing
+- `brand/logo.svg`: logo, also used as the browser icon
+- `public/`: published resume (HTML and PDF)
+
+## Add an article
+
+1. Copy `writing/_template.html` to `writing/your-article-slug.html` and replace the text in capitals.
+2. Put its charts in `writing/images/`.
+3. Add it to the top of the list in `writing/index.html`.
+4. Update the featured article in `index.html` and add the address to `sitemap.xml`.
 
 Static HTML, no build step. GitHub Pages serves branch `main` from the repository root.
 
