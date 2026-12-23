@@ -12,7 +12,7 @@ Live at <https://alexanderhlombardo.com/>
 - `projects/hotel-fpa/`: hotel profit case study, PDF report and Excel model
 - `projects/underwriting-sample.html`: sample underwriting report
 - `stylesheets/styles.css`: styles shared by the home page, case study and writing
-- `brand/`: logo for light and dark backgrounds, browser icon, share image
+- `brand/`: emblem, small logo, browser icon and share image, drawn by `tools/emblem.py`
 - `images/`: small-square charts, drawn by `tools/draw.py` from `data/` and the project pages
 - `public/`: published resume (HTML and PDF)
 
