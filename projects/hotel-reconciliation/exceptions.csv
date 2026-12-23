@@ -1,0 +1,12 @@
+as_of,reference,entries,payments,book_cents,card_cents,gap_cents,finding,owner,next_check
+2026-11-30,TX0300,1,0,18000,,-18000,Sale missing,Night auditor,Check capture status and the next settlement batch.
+2026-11-30,TX0035,1,2,14000,28000,14000,Multiple settlements,Payments team,Compare both settlement IDs with the signed receipt.
+2026-11-30,TX0210,1,0,12500,,-12500,Sale missing,Night auditor,Check capture status and the next settlement batch.
+2026-11-30,TX0106,1,0,-8000,,8000,Refund missing,Guest services,Verify the refund status before issuing a second credit.
+2026-11-30,TX0079,1,1,21500,15500,-6000,Amount mismatch,Front desk,"Compare receipt, authorization and final capture."
+2026-11-30,TX0510,0,1,,4500,4500,Processor only,Accounting,Search for a missing or mistyped hotel reference.
+2026-12-01,TX0035,1,2,14000,28000,14000,Multiple settlements,Payments team,Compare both settlement IDs with the signed receipt.
+2026-12-01,TX0210,1,0,12500,,-12500,Sale missing,Night auditor,Check capture status and the next settlement batch.
+2026-12-01,TX0106,1,0,-8000,,8000,Refund missing,Guest services,Verify the refund status before issuing a second credit.
+2026-12-01,TX0079,1,1,21500,15500,-6000,Amount mismatch,Front desk,"Compare receipt, authorization and final capture."
+2026-12-01,TX0510,0,1,,4500,4500,Processor only,Accounting,Search for a missing or mistyped hotel reference.

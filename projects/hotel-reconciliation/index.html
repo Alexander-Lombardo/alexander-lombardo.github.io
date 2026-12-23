@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel payments · November close</title>
+<style>
+*{box-sizing:border-box}body{background:#0a0b0d;color:#f5f7fa;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;margin:0}main{width:min(1050px,93%);margin:0 auto;padding:32px 0 62px}header{display:flex;justify-content:space-between;border-bottom:1px solid #35404d;padding:0 0 14px;color:#9dbfff;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.09;font-weight:450;letter-spacing:-.038em;margin:30px 0 14px}h2{font-size:20px;font-weight:500;margin:23px 0 12px}p{color:#c9ced6;max-width:83ch;margin:0 0 18px}p.lead{font-size:18px}
+input{position:absolute;opacity:0}label{display:inline-block;cursor:pointer;font-weight:500;font-size:15px;border:1px solid #46505e;border-radius:7px;padding:8px 17px;margin:4px 6px 0 0}input:focus-visible+label{outline:3px solid white;outline-offset:3px}input:checked+label{background:#a5c7ff;color:#0a1727;border-color:#a5c7ff}#nov:checked~.after,#dec:checked~.close{display:none}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);background:#151920;border-top:1px solid #37424f;padding:15px 19px;gap:16px;color:#b4bfce;font-size:14px}strong{color:white;display:block;font-size:clamp(23px,2.4vw,32px);font-weight:500;letter-spacing:-.03em}
+table,.numbers{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;border-bottom:1px solid #28313e;padding:10px 8px}th{font-weight:400;color:#b0bed1;font-size:14px}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}td:last-child,th:last-child{width:44%;padding-left:25px}caption{text-align:left;color:#acb5c3;padding-top:17px;font-size:13px}small{display:block;color:#b7c1d1;font-size:13px}b{font-weight:500}td:first-child b{font:14px monospace}.neg{color:#ffb59e}.pos,.check{color:#85dfc5}.check{font-size:14px;margin:12px 0 25px}
+article,details{border-top:1px solid #35404d;margin-top:18px}summary{cursor:pointer;color:#a5c7ff;padding:15px 0}pre{overflow:auto;padding:18px;background:#151920;font-size:13px}
+@media(max-width:760px){.numbers{grid-template-columns:1fr 1fr}main{padding-top:16px}header{font-size:10px}td,th{padding:9px 3px;font-size:12px}td:first-child small{max-width:102px;font-size:12px}td:first-child b{font-size:12px}tr{display:grid;grid-template-columns:1.23fr 1fr 1.1fr 1fr}td:last-child{grid-column:1/-1;width:100%;padding:0 3px 9px}th:last-child{display:none}td:not(:last-child){border:0}small{font-size:12px}.lead{font-size:16px!important}}
+@media print{body,main{background:white;color:black;padding:0;width:100%;font-size:12px}*{color:black!important;background:white!important}section,article,tr{break-inside:avoid}label,input,details{display:none}.close,.after{display:block!important}}
+</style></head><body><main>
+<header><span>Hotel operations / SQL</span><span>Simulated data · 2026</span></header>
+<h1>Why was the deposit $100 short?</h1>
+<p class="lead">One $180 sale settled the next day. That changed the gap to an $80 surplus, with five items still open. Compare the two dates to see which transaction cleared.</p>
+<input id="nov" name="date" type="radio" checked><label for="nov">Nov 30 close</label>
+<input id="dec" name="date" type="radio"><label for="dec">Dec 1 follow-up</label>
+<div class="close"><section><h2>November 30 · Month-end close</h2>
+    <div class="numbers"><div>Processor<strong>$47,089.95</strong></div>
+    <div>Hotel ledger<strong>$47,189.95</strong></div>
+    <div>Net difference<strong>−$100.00</strong></div>
+    <div>Open items<strong>6</strong></div></div>
+    <table><caption>Open items in USD · A dash means the reference is absent.</caption>
+    <thead><tr><th>Reference</th><th>Hotel</th><th>Processor</th><th>Gap</th><th>Owner and next check</th></tr></thead>
+    <tbody><tr><td><b>TX0300</b><small>Sale missing</small></td>
+        <td>$180.00</td><td>—</td>
+        <td class="neg">−$180.00</td>
+        <td><b>Night auditor</b><small>Check capture status and the next settlement batch.</small></td></tr><tr><td><b>TX0035</b><small>Multiple settlements</small></td>
+        <td>$140.00</td><td>$280.00</td>
+        <td class="pos">+$140.00</td>
+        <td><b>Payments team</b><small>Compare both settlement IDs with the signed receipt.</small></td></tr><tr><td><b>TX0210</b><small>Sale missing</small></td>
+        <td>$125.00</td><td>—</td>
+        <td class="neg">−$125.00</td>
+        <td><b>Night auditor</b><small>Check capture status and the next settlement batch.</small></td></tr><tr><td><b>TX0106</b><small>Refund missing</small></td>
+        <td>−$80.00</td><td>—</td>
+        <td class="pos">+$80.00</td>
+        <td><b>Guest services</b><small>Verify the refund status before issuing a second credit.</small></td></tr><tr><td><b>TX0079</b><small>Amount mismatch</small></td>
+        <td>$215.00</td><td>$155.00</td>
+        <td class="neg">−$60.00</td>
+        <td><b>Front desk</b><small>Compare receipt, authorization and final capture.</small></td></tr><tr><td><b>TX0510</b><small>Processor only</small></td>
+        <td>—</td><td>$45.00</td>
+        <td class="pos">+$45.00</td>
+        <td><b>Accounting</b><small>Search for a missing or mistyped hotel reference.</small></td></tr></tbody></table>
+    <p class="check">✓ The rows add up to −$100.00. Their absolute differences total $630.00.</p></section></div><div class="after"><section><h2>December 1 · After the next batch</h2>
+    <div class="numbers"><div>Processor<strong>$47,269.95</strong></div>
+    <div>Hotel ledger<strong>$47,189.95</strong></div>
+    <div>Net difference<strong>+$80.00</strong></div>
+    <div>Open items<strong>5</strong></div></div>
+    <table><caption>Open items in USD · A dash means the reference is absent.</caption>
+    <thead><tr><th>Reference</th><th>Hotel</th><th>Processor</th><th>Gap</th><th>Owner and next check</th></tr></thead>
+    <tbody><tr><td><b>TX0035</b><small>Multiple settlements</small></td>
+        <td>$140.00</td><td>$280.00</td>
+        <td class="pos">+$140.00</td>
+        <td><b>Payments team</b><small>Compare both settlement IDs with the signed receipt.</small></td></tr><tr><td><b>TX0210</b><small>Sale missing</small></td>
+        <td>$125.00</td><td>—</td>
+        <td class="neg">−$125.00</td>
+        <td><b>Night auditor</b><small>Check capture status and the next settlement batch.</small></td></tr><tr><td><b>TX0106</b><small>Refund missing</small></td>
+        <td>−$80.00</td><td>—</td>
+        <td class="pos">+$80.00</td>
+        <td><b>Guest services</b><small>Verify the refund status before issuing a second credit.</small></td></tr><tr><td><b>TX0079</b><small>Amount mismatch</small></td>
+        <td>$215.00</td><td>$155.00</td>
+        <td class="neg">−$60.00</td>
+        <td><b>Front desk</b><small>Compare receipt, authorization and final capture.</small></td></tr><tr><td><b>TX0510</b><small>Processor only</small></td>
+        <td>—</td><td>$45.00</td>
+        <td class="pos">+$45.00</td>
+        <td><b>Accounting</b><small>Search for a missing or mistyped hotel reference.</small></td></tr></tbody></table>
+    <p class="check">✓ The rows add up to +$80.00. Their absolute differences total $450.00.</p></section></div>
+<article><h2>Note to the controller</h2>
+<p>At the November close, card settlements fell $100 short of the hotel ledger. The $180 settlement for TX0300 arrived on December 1 and explains the change to an $80 surplus. Five differences remain, totaling $450 in absolute value. First, ask payments operations to verify the two $140 settlements on TX0035. Have guest services trace the $80 refund before anyone issues another credit. Then check the missing sale, the partial settlement and the processor record with no hotel entry. Keep the five items open until receipts and batch records support each correction. The $80 surplus alone cannot tell us which records are accurate.</p></article>
+<details><summary>Guest reply · TX0035</summary><p>Thanks for flagging the two $140 entries. I understand why that’s concerning. I can see one charge in the hotel ledger and two settlement records. Our payments team will compare those entries with the original receipt. I’ll update you by 3 pm Eastern today, even if the review is still underway. You don’t need to send your card details.</p></details>
+<details><summary>How the SQL works · View query</summary><p>Each file contains 300 simulated rows. The query adds signed cents by reference before joining the files, so two settlements cannot double the hotel sale. It keeps references missing on either side. The gap equals processor minus hotel. The model assumes zero fees and no opening balances.</p><pre><code>-- Reconcile the two reports at each cutoff. A positive gap means more
+-- settled than the hotel recorded. Refunds already have a negative sign.
+WITH cutoffs(as_of) AS (
+    VALUES (&#x27;2026-11-30&#x27;), (&#x27;2026-12-01&#x27;)
+),
+-- Keep the ledgers separate until both have one row per reference.
+-- Otherwise two settlements would also duplicate the hotel&#x27;s sale.
+book AS (
+    SELECT as_of, reference, count(*) AS entries, sum(amount_cents) AS book_cents
+    FROM cutoffs JOIN hotel ON posted &lt;= as_of
+    GROUP BY as_of, reference
+),
+card AS (
+    SELECT as_of, reference, count(*) AS payments, sum(amount_cents) AS card_cents
+    FROM cutoffs JOIN processor ON settled &lt;= as_of
+    GROUP BY as_of, reference
+),
+-- Include a key even if it only exists on the processor&#x27;s side.
+all_keys AS (
+    SELECT as_of, reference FROM book
+    UNION
+    SELECT as_of, reference FROM card
+),
+matched AS (
+    SELECT as_of, reference, coalesce(entries,0) AS entries,
+           coalesce(payments,0) AS payments, book_cents, card_cents,
+           coalesce(card_cents,0) - coalesce(book_cents,0) AS gap_cents
+    FROM all_keys
+    LEFT JOIN book USING (as_of, reference)
+    LEFT JOIN card USING (as_of, reference)
+)
+SELECT *,
+    CASE
+        WHEN entries = 0 THEN &#x27;Processor only&#x27;
+        WHEN payments = 0 AND book_cents &lt; 0 THEN &#x27;Refund missing&#x27;
+        WHEN payments = 0 THEN &#x27;Sale missing&#x27;
+        WHEN payments &gt; 1 THEN &#x27;Multiple settlements&#x27;
+        WHEN gap_cents &lt;&gt; 0 THEN &#x27;Amount mismatch&#x27;
+        ELSE &#x27;Matched&#x27;
+    END AS finding
+FROM matched
+ORDER BY as_of, abs(gap_cents) DESC, reference;
+</code></pre></details>
+</main></body></html>
