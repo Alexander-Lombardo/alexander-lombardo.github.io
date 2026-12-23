@@ -2,11 +2,11 @@
 .document-head{display:none}
 @media screen{
   .document-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-    max-width:8.5in;margin:0 auto 18px;font:16px/1.4 "Source Sans 3",Helvetica,Arial,sans-serif}
-  .document-head a{color:#1f3a5f;text-underline-offset:3px}
-  .document-head .brand{display:flex;align-items:center;gap:12px;color:#14181d;
-    font:600 21px/1 "Source Serif 4",Georgia,serif;text-decoration:none}
-  :focus-visible{outline:3px solid #33649c;outline-offset:3px}
+    max-width:8.5in;margin:0 auto 18px;font:16px/1.4 "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+  .document-head a{color:#0a0b0d;text-underline-offset:3px}
+  .document-head .brand{display:flex;align-items:center;gap:12px;color:#0a0b0d;
+    font-size:18px;font-weight:500;text-decoration:none}
+  :focus-visible{outline:3px solid #2456b8;outline-offset:3px}
   body .sheet{max-width:100%}
 }
 @media screen and (max-width:840px){

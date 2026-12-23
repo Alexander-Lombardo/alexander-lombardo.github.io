@@ -16,14 +16,14 @@
     <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap">
     <link rel="stylesheet" href="stylesheets/styles.css">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href="./"><img src="brand/logo.svg" alt="" width="46" height="46">Alexander Lombardo</a>
+        <a class="brand" href="./"><img src="brand/logo-light.svg" alt="" width="44" height="28">Alexander Lombardo</a>
         <nav aria-label="Main">
           <a href="#projects">Projects</a>
           <a href="writing/">Writing</a>
@@ -34,110 +34,72 @@
       </div>
     </header>
     <main id="main">
-      <section class="intro" id="about">
-        <div class="wrap">
-          <h1>Financial analysis you can trace back to the source</h1>
-          <div>
-            <p>I'm Alexander Lombardo, a master's student in Quantitative Finance and Insurance at the University of Turin. I design the analytical logic, build the tooling, and validate every output against source data.</p>
-            <p>Authorized to work in the US and EU. Open to remote roles and relocation.</p>
-            <p class="actions"><a class="button" href="public/Alexander-Lombardo-Resume.html">View resume</a> <a class="button quiet" href="#contact">Get in touch</a></p>
-          </div>
-        </div>
+      <section class="intro wrap" id="about">
+        <h1>Alexander Lombardo studies quantitative finance in Turin. <span>Recent work covers a hotel’s missed budget, the value of a small apartment building, and what options are worth.</span></h1>
+        <p>Looking for an analyst role in reporting, planning, risk or investment analysis. Authorized to work in the US and EU. <a href="public/Alexander-Lombardo-Resume.html">Read the resume</a></p>
       </section>
 
-      <section class="section" id="projects">
-        <div class="wrap">
-          <h2>Projects</h2>
-          <article class="split hotel-feature">
-            <div>
-              <h3>Hotel Profit Review</h3>
-              <p class="question">Would selling the missing room nights have erased the loss?</p>
-              <p>A Jacksonville hotel improved gross operating profit by $216,776 year over year and still missed its December 2025 budget by $271,036. I used SQL and Excel to separate the effects of fewer bookings and lower rates, then tested what it would take to break even.</p>
-              <dl class="figures">
-                <div><dt>Missing nights</dt><dd>1,104</dd></div>
-                <div><dt>Actual loss</dt><dd>$72,582</dd></div>
-                <div><dt>Loss if filled</dt><dd>$822</dd></div>
-              </dl>
-              <p class="note">The $95 rate and $30 cost per extra night are illustrative. This independent study is not affiliated with Marriott or the hotel.</p>
-              <p class="actions"><a class="button" href="projects/hotel-fpa/">Read the case study</a> <a class="button quiet" href="projects/hotel-fpa/Deerwood-Dec-2025.pdf" aria-label="Hotel profit review (PDF)">PDF</a> <a class="button quiet" href="projects/hotel-fpa/Deerwood-Dec-2025.xlsx" download>Excel model</a></p>
-            </div>
-            <a class="sheet hotel-sheet" href="projects/hotel-fpa/"><img src="projects/hotel-fpa/report-preview.png" alt="Hotel profit review showing December results and the change from budgeted profit to an operating loss" width="1224" height="1584"></a>
+      <section class="section projects wrap" id="projects">
+        <h2>Projects</h2>
+        <div class="columns">
+          <article>
+            <h3><a href="projects/hotel-fpa/">Why a hotel’s better year still missed budget</a></h3>
+            <p>A Jacksonville hotel missed its December 2025 profit budget by $271,036. I separated the effects of fewer bookings and lower rates. Selling every missing night would still have left an $822 loss, at an illustrative $95 rate and $30 cost per night.</p>
+            <p class="links"><a href="projects/hotel-fpa/Deerwood-Dec-2025.pdf">Report (PDF)</a> and <a href="projects/hotel-fpa/Deerwood-Dec-2025.xlsx" download>Excel model</a></p>
+            <figure><img src="images/hotel.svg" width="380" height="350" alt="Bridge from a budgeted profit of $198,454 to an actual loss of $72,582"><figcaption>From $198,454 budgeted to a $72,582 loss. Blue steps cut profit; grey adds to it. Independent study, not affiliated with Marriott or the hotel.</figcaption></figure>
           </article>
-
-          <article class="split">
-            <div>
-              <h3>Multifamily Investment Underwriting Model</h3>
-              <p class="question">What is the most you should pay for this building?</p>
-              <p>Give it one listing link for a small apartment building and it produces a one-page Deal Check: operating statement, financing, ten years of after-tax cash flow, and a required return built from that property's own risks.</p>
-              <dl class="figures">
-                <div><dt>Asking price</dt><dd>$224,900</dd></div>
-                <div><dt>Maximum offer</dt><dd>$266,300</dd></div>
-                <div><dt>Required return</dt><dd>14.25%</dd></div>
-              </dl>
-              <p class="note">Sample: 132 4th Ave, Albany, NY. An estimate from listing data and stated assumptions. Built in Python, with the arithmetic covered by tests. Source code is private; a methodology walkthrough is available on request.</p>
-              <p class="actions"><a class="button" href="projects/underwriting-sample.html">Read the Deal Check</a> <a class="button quiet" href="projects/underwriting-sample.pdf">PDF</a> <a class="button quiet" href="mailto:alexander.h.lombardo@gmail.com?subject=Underwriting%20model%20walkthrough">Request a walkthrough</a></p>
-            </div>
-            <a class="sheet" href="projects/underwriting-sample.html"><img src="projects/deal-check-preview.png" alt="Top of the Deal Check report for 132 4th Ave, showing the verdict, key figures and operating statement" width="1075" height="1400"></a>
+          <article>
+            <h3><a href="projects/underwriting-sample.html">What is the most you should pay for this building?</a></h3>
+            <p>A model that turns one listing into an operating statement, financing, ten years of after-tax cash flow and a maximum offer. For this two-family house in Albany, that is $266,300 against a $224,900 asking price.</p>
+            <p class="links"><a href="projects/underwriting-sample.pdf">Sample report (PDF)</a></p>
+            <figure><img src="images/underwriting.svg" width="360" height="330" alt="Investor return in 20 combinations of rent and vacancy, from 9.7% to 28.3%. Fifteen clear the 14.25% required return"><figcaption>Return at five rents (across) and four vacancy rates (down). Blue clears the required 14.25%. An estimate from listing data. Built in Python; the source code is private, and a walkthrough is available on request.</figcaption></figure>
           </article>
-
-          <div class="pair">
-            <article>
-              <h3>Financial Reporting Automation Tool</h3>
-              <p class="question">How has this company really performed, and where does each number come from?</p>
-              <p>Turns a company's 10-K and 10-Q filings into variance analysis, margin trends and liquidity measures, with every figure traceable to its source filing. It produces 24 interactive charts, flags risks, and exports a management presentation. Built in Python.</p>
-              <p class="actions"><a class="button quiet" href="https://github.com/alexander-lombardo/financial-analyst-project">View on GitHub</a></p>
-            </article>
-            <article>
-              <h3>Options Research and Pricing Tools</h3>
-              <p class="question">How far must the stock move to break even, and how often has it?</p>
-              <p>Compares implied with realized volatility across expiries and scans about 2,000 stocks and ETFs daily. Every position starts from a written thesis with an exit rule, and results are judged against conditions set in advance.</p>
-              <p class="note">Tested through simulated (paper) trading. Research code is private; the pricing toolkit, with Black-Scholes, Greeks and Monte Carlo simulation, is public.</p>
-              <p class="actions"><a class="button quiet" href="https://github.com/alexander-lombardo/options-builder">View the pricing toolkit</a></p>
-            </article>
-          </div>
-          <p class="other"><strong>Also:</strong> a language learning platform with browser-based courses in six languages. <a href="https://alexanderhlombardo.com/languages/">Open the demo</a> or <a href="https://github.com/alexander-lombardo/languages">view it on GitHub</a>.</p>
-        </div>
-      </section>
-
-      <section class="section" id="writing">
-        <div class="wrap">
-          <h2>Writing</h2>
-          <p class="lede">Researched articles on companies and markets, built from public filings.</p>
-          <article class="split">
-            <a class="chart" href="writing/micron-record-quarter.html"><img src="writing/images/chart1-revenue-margin.png" alt="Micron's quarterly revenue rising to $63.6 billion, above its gross margin rising to 87%" width="2000" height="1530" loading="lazy"></a>
-            <div>
-              <time datetime="2026-12-19">December 19, 2026</time>
-              <h3>In one quarter, Micron earned almost as much as it did from 2015 to 2025 combined. Why is the stock down a third?</h3>
-              <p>The history of the memory business, the numbers from Micron's SEC filings, and the case on both sides of whether it lasts.</p>
-              <p class="actions"><a class="button" href="writing/micron-record-quarter.html">Read the article</a> <a class="button quiet" href="writing/">All writing</a></p>
-            </div>
+          <article>
+            <h3><a href="https://github.com/alexander-lombardo/financial-analyst-project">Reading a company through its SEC filings</a></h3>
+            <p>A tool that turns 10-K and 10-Q filings into variance, margin and liquidity analysis, with 24 interactive charts and a management presentation. The published example is Target. Built in Python.</p>
+            <p class="links"><a href="https://github.com/alexander-lombardo/financial-analyst-project">View on GitHub</a></p>
+            <figure><img src="images/filings.svg" width="390" height="350" alt="Target’s operating margin by fiscal year, from 6.9% in the year ended January 2017 to 4.9% in the year ended January 2026"><figcaption>Target’s operating margin, years ended January 2017 to January 2026. Blue marks the fall from 8.4% to 3.5%. Source: Target 10-K filings.</figcaption></figure>
+          </article>
+          <article>
+            <h3><a href="https://github.com/alexander-lombardo/options-builder">How far must a stock move for an option to pay?</a></h3>
+            <p>Research comparing implied with realized volatility across about 2,000 stocks and ETFs. Each position starts with a written thesis and an exit rule, and is tested only through simulated (paper) trading.</p>
+            <p class="links"><a href="https://github.com/alexander-lombardo/options-builder">Pricing toolkit on GitHub</a></p>
+            <figure><img src="images/options.svg" width="380" height="350" alt="Illustration of a call option’s value today curving above its payoff at expiry"><figcaption>Illustration: an option’s value today (white, drawn slightly raised) and its payoff at expiry (blue). The research code is private.</figcaption></figure>
           </article>
         </div>
+        <p class="also">Also: a language learning platform with browser-based courses in six languages. <a href="https://alexanderhlombardo.com/languages/">Open the demo</a> or <a href="https://github.com/alexander-lombardo/languages">view it on GitHub</a>.</p>
       </section>
 
-      <section class="section" id="career">
-        <div class="wrap">
-          <h2>Career</h2>
-          <p class="lede">Interested in analyst roles in reporting, planning, risk and investment analysis.</p>
-          <ol class="timeline" id="education">
-            <li><span class="when">2026 to present<br>Turin, Italy</span><div><h3>University of Turin</h3><p>Master's degree in Quantitative Finance and Insurance, taught in English</p></div></li>
-            <li><span class="when">Jul 2025 to Oct 2026<br>Clifton Park, NY</span><div><h3>Front Desk Associate, Hilton Garden Inn</h3><p>Processed guest payments and reconciled daily transaction reports, resolving discrepancies before close. Managed reservations and guest accounts with a high standard of data accuracy.</p></div></li>
-            <li><span class="when">December 2021<br>Albany, NY</span><div><h3>University at Albany, State University of New York</h3><p>B.S. in Business Administration, Finance Concentration. Graduated cum laude (GPA 3.33/4.0).</p></div></li>
-          </ol>
-          <div class="skills" id="skills">
-            <div><h3>Analysis</h3><p>Financial statements, variance and ratio analysis, cash flow, DuPont, real estate underwriting, options pricing, GAAP fundamentals</p></div>
-            <div><h3>Tools</h3><p>Microsoft Excel (advanced), PowerPoint, SEC filings and XBRL, data visualization, Git, working familiarity with Python</p></div>
-            <div><h3>Process</h3><p>Reporting automation, workflow design, data extraction and validation. Spanish, intermediate.</p></div>
-          </div>
+      <section class="section wrap" id="writing">
+        <h2>Writing</h2>
+        <article class="feature">
+          <h3><a href="writing/micron-record-quarter.html">In one quarter, Micron earned almost as much as it did from 2015 to 2025 combined. Why is the stock down a third?</a></h3>
+          <p><time datetime="2026-12-19">December 19, 2026</time><br><a href="writing/">All writing</a></p>
+          <figure>
+            <div class="ends"><span>March 2016<br>$2.9 billion</span><span>December 2026<br>$63.6 billion</span></div>
+            <img src="images/micron.svg" width="1310" height="330" alt="Micron’s quarterly revenue from early 2016 to December 2026, flat for years and then rising to $63.6 billion">
+            <figcaption>Micron’s quarterly revenue. Each row of squares is about $2 billion; blue marks the last five quarters. Source: SEC filings, with some fourth quarters derived from annual totals.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section class="section wrap" id="career">
+        <h2>Career</h2>
+        <ol class="timeline" id="education">
+          <li><span>December 2021, Albany, NY</span><h3>University at Albany, SUNY</h3><p>B.S. in Business Administration, Finance Concentration. Graduated cum laude (GPA 3.33/4.0).</p></li>
+          <li><span>July 2025 to October 2026, Clifton Park, NY</span><h3>Hilton Garden Inn</h3><p>Front desk associate. Processed guest payments and reconciled daily transaction reports, resolving discrepancies before close.</p></li>
+          <li><span>2026 to present, Turin, Italy</span><h3>University of Turin</h3><p>Master’s degree in Quantitative Finance and Insurance, taught in English.</p></li>
+        </ol>
+        <div class="skills" id="skills">
+          <div><h3>Analysis</h3><p>Financial statements, variance and ratio analysis, cash flow, DuPont, real estate underwriting, options pricing, GAAP fundamentals</p></div>
+          <div><h3>Tools</h3><p>Microsoft Excel (advanced), PowerPoint, SEC filings and XBRL, data visualization, Git, working familiarity with Python</p></div>
+          <div><h3>Process</h3><p>Reporting automation, workflow design, data extraction and validation. Spanish, intermediate.</p></div>
         </div>
       </section>
 
-      <section class="section contact" id="contact">
-        <div class="wrap">
+      <section class="section contact wrap" id="contact">
           <h2>Contact</h2>
-          <p class="lede">I'm always interested in discussing new projects and opportunities.</p>
-          <p class="actions"><a class="button" href="mailto:alexander.h.lombardo@gmail.com">Email me</a> <a class="button quiet" href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a> <a class="button quiet" href="https://github.com/alexander-lombardo">GitHub</a> <a class="button quiet" href="public/Alexander-Lombardo-Resume.pdf">Resume (PDF)</a></p>
-        </div>
+          <p class="links"><a href="mailto:alexander.h.lombardo@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a> <a href="https://github.com/alexander-lombardo">GitHub</a> <a href="public/Alexander-Lombardo-Resume.pdf">Resume (PDF)</a></p>
       </section>
     </main>
     <footer class="site-foot">
