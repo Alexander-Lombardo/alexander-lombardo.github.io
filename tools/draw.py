@@ -1,5 +1,5 @@
 """Draws the small-square charts in images/. Run from the repository root: python3 tools/draw.py"""
-import csv, math, re
+import csv, json, math, re
 
 STEP, SIZE = 10, 8.4
 COLORS = {"b": "#8fb4ff", "w": "#e9ebef", "g": "#707783"}
@@ -66,13 +66,18 @@ def options():
 
 
 def filings():
-    # One row is a quarter of a percentage point of operating margin.
+    # One bar is one grocery chain, highest to lowest; one row is 0.4 points of operating margin.
+    margins = []
+    for c in json.load(open("projects/filings/data.json"))["companies"]:
+        i = next(i for i, e in enumerate(c["years"]) if "2025-07" <= e < "2026-07")
+        margins.append((c["values"]["opinc"][i] / c["values"]["revenue"][i] * 100, c["id"]))
+    assert len(margins) == 13
     cells = {}
-    for i, year in enumerate(csv.DictReader(open("data/target-operating-margin.csv"))):
-        for n in range(round(float(year["operating_margin_pct"]) * 4)):
-            for c in range(3):
-                cells[i * 4 + c, 34 - n] = "b" if year["year_end"][:4] == "2023" else "w"
-    save("filings", 39, 35, cells)
+    for i, (margin, name) in enumerate(sorted(margins, reverse=True)):
+        for n in range(max(1, round(abs(margin) / .4))):
+            for c in range(2):
+                cells[i * 3 + c, 20 - n if margin > 0 else 21 + n] = "b" if name == "KR" else "w"
+    save("filings", 38, 34, cells)
 
 
 def micron():

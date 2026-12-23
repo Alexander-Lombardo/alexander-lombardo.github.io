@@ -200,6 +200,16 @@ figcaption{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.45}
 .bars i{position:absolute;inset-inline:0;background:#e9ebef}
 .bars .picked i{background:#8fb4ff}
 .bars b{position:absolute;inset-inline:-8px;margin-bottom:5px;color:var(--ink);font-weight:400;font-variant-numeric:tabular-nums}
+.rank{margin:24px 0;padding:0;list-style:none}
+.rank li{margin:0}
+.rank button{display:grid;grid-template-columns:210px minmax(0,1fr) 84px;gap:20px;align-items:center;width:100%;min-height:48px;padding:5px 0;border:0;background:none;color:var(--ink);font:400 17px/1.25 var(--sans);text-align:left;cursor:pointer}
+.rank small{display:block;color:var(--muted);font-size:13px}
+.rank .track{position:relative;height:22px}
+.rank i{position:absolute;inset-block:0;min-width:2px;background:#e9ebef}
+.rank [aria-pressed=true] i{background:#8fb4ff}
+.rank button:hover span:first-child,.rank [aria-pressed=true]{color:var(--accent)}
+.rank b{font-weight:400;text-align:right;font-variant-numeric:tabular-nums}
+.tool-page .panel+.answer{margin-top:40px}
 .table-scroll{overflow-x:auto}
 .data{width:100%;margin-top:20px;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .data th,.data td{padding:10px 16px 10px 0;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;white-space:nowrap}
@@ -212,8 +222,10 @@ figcaption{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.45}
   .controls label{flex:1 1 40%}
   .controls input,.controls select{width:100%}
   .panel{padding:20px 16px}
+  .rank button{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0}
+  .rank .track{grid-column:1/-1;grid-row:2;height:14px}
   .bars{font-size:11px}
   .bars .plot{height:200px}
   .data th,.data td{padding-right:12px;font-size:15px}
 }
-@media (forced-colors:active){.bars i{background:CanvasText}.bars .picked i{background:Highlight}}
+@media (forced-colors:active){.bars i{background:CanvasText}.rank i{background:CanvasText}.bars .picked i,.rank [aria-pressed=true] i{background:Highlight}}
