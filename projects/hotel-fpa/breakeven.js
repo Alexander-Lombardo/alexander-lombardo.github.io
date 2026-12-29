@@ -17,8 +17,8 @@ else {
     $('be-results').hidden = !ok;
     if (!ok) return;
     const s = scenario(+$('be-nights').value, +$('be-rate').value, +$('be-cost').value);
-    $('be-answer').textContent = Math.round(s.result) === 0 ? 'The hotel breaks even' : `The hotel ${s.result > 0 ? 'makes' : 'loses'} ${money(Math.abs(s.result))}`;
-    $('be-figures').innerHTML = [['Rate needed to break even', s.minimumRate === null ? 'Not possible' : money(s.minimumRate, 2)], ['Nights needed to break even', nights(s.breakEvenNights)], ['Nights needed to reach budget', nights(s.budgetNights)]]
+    $('be-answer').textContent = Math.round(s.result) === 0 ? 'GOP would be zero' : `GOP would be ${money(s.result)}`;
+    $('be-figures').innerHTML = [['Lowest rate that breaks even', s.minimumRate === null ? 'Not possible' : money(s.minimumRate, 2)], ['Nights needed to break even', nights(s.breakEvenNights)], ['Nights needed to reach budget', nights(s.budgetNights)]]
       .map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
   }
   form.addEventListener('submit', e => e.preventDefault());

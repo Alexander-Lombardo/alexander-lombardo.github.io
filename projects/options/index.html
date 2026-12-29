@@ -3,29 +3,35 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>How far must a stock move for an option to pay? | Alexander Lombardo</title>
-    <meta name="description" content="A calculator for seven option strategies: price, break-even, chance of profit and Greeks, using the Black-Scholes model.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Option break-even calculator | Alexander Lombardo</title>
+    <meta name="description" content="A break-even calculator for seven option strategies, using the Black-Scholes model. A 45-day call at $105 on a $100 stock needs a 6.8% rise.">
     <link rel="canonical" href="https://alexanderhlombardo.com/projects/options/">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="article">
     <meta property="og:url" content="https://alexanderhlombardo.com/projects/options/">
-    <meta property="og:title" content="How far must a stock move for an option to pay?">
-    <meta property="og:description" content="A calculator for seven option strategies: price, break-even, chance of profit and Greeks, using the Black-Scholes model.">
-    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
-    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share.png">
+    <meta property="og:title" content="Option break-even calculator">
+    <meta property="og:description" content="A break-even calculator for seven option strategies, using the Black-Scholes model. A 45-day call at $105 on a $100 stock needs a 6.8% rise.">
+    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alexander Lombardo, finance graduate focused on hotels and rental property">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../brand/icon-32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../brand/icon-48.png" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
     <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap">
+    <link rel="preload" href="../../stylesheets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../stylesheets/styles.css">
+    <noscript><style>#inputs{display:none}</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href="../../"><img src="../../brand/logo-light.svg" alt="" width="52" height="52">Alexander Lombardo</a>
+        <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="" width="34" height="34">Alexander Lombardo</a>
         <nav aria-label="Main">
-          <a href="../../#projects" aria-current="location">Projects</a>
+          <a href="../../#projects" aria-current="true">Projects</a>
           <a href="../../writing/">Writing</a>
           <a href="../../#career">Career</a>
           <a href="../../#contact">Contact</a>
@@ -34,16 +40,23 @@
       </div>
     </header>
     <main id="main" class="wrap tool-page">
-      <h1>How far must a stock move for an option to pay?</h1>
-      <p class="dek">Choose a strategy and change the numbers. The calculator prices it with Black–Scholes and shows where it breaks even.</p>
+      <h1>Option <span class="nowrap">break-even</span> calculator</h1>
+      <p class="dek">On a $100 stock, a 45-day call at $105 costs $1.77 and needs a 6.8% rise to break even. With 25% volatility, the model puts the chance of that at 23%.</p>
+
+      <dl class="summary">
+        <div><dt>Data</dt><dd>Example inputs, not live prices</dd></div>
+        <div><dt>How I would use it</dt><dd>Compare the move a trade needs with the typical move its volatility implies. This call needs 6.8%, against a typical move of 8.8% in either direction.</dd></div>
+      </dl>
+
+      <h2>Price a strategy</h2>
       <noscript><p class="message">The calculator needs JavaScript.</p></noscript>
       <form class="controls" id="inputs">
-        <label>Strategy<select id="strategy"></select></label>
-        <label>Stock price ($)<input type="number" id="spot" value="100" min="1" step="any" required></label>
+        <label class="wide">Strategy<select id="strategy"></select></label>
+        <label>Stock price ($)<input type="number" id="spot" value="100" min="1" max="100000" step="any" inputmode="decimal" required></label>
         <span id="strikes"></span>
-        <label>Days to expiry<input type="number" id="days" value="45" min="1" max="1095" step="1" required></label>
-        <label>Volatility (% a year)<input type="number" id="vol" value="25" min="1" max="300" step="any" required></label>
-        <label>Interest rate (%)<input type="number" id="rate" value="4" min="0" max="20" step="any" required></label>
+        <label>Days to expiry<input type="number" id="days" value="45" min="1" max="1095" step="1" inputmode="numeric" required></label>
+        <label>Volatility (% a year)<input type="number" id="vol" value="25" min="1" max="300" step="any" inputmode="decimal" required></label>
+        <label>Interest rate (%)<input type="number" id="rate" value="4" min="0" max="20" step="any" inputmode="decimal" required></label>
       </form>
       <p class="message" id="message" role="status"></p>
       <div id="results" hidden>
@@ -51,22 +64,34 @@
           <p class="answer" id="answer" aria-live="polite"></p>
           <p class="note" id="about"></p>
           <dl class="results" id="figures"></dl>
-          <div class="legend"><span>Profit or loss today</span><span class="b">Profit or loss at expiry</span></div>
-          <div id="chart"></div>
-          <p class="note" id="readout"></p>
         </section>
+        <figure class="chart">
+          <figcaption><b id="chart-title"></b><span>Profit or loss per share (vertical) at each stock price (horizontal), US dollars</span></figcaption>
+          <div class="legend"><span>Today</span><span class="b">At expiry</span></div>
+          <div id="chart"></div>
+          <label class="reader">Read the chart at a stock price<input type="range" id="reader"></label>
+          <p class="source" id="readout"></p>
+        </figure>
         <h2>Sensitivity</h2>
         <div class="table-scroll"><table class="data greeks"><tbody id="greeks"></tbody></table></div>
       </div>
-      <h2>What it assumes</h2>
-      <div class="prose">
-        <p>Example inputs, not live prices. The model assumes the option can only be exercised at expiry, the stock pays no dividend, and every strike has the same volatility. Fees are ignored. All amounts are per share; one US contract usually covers 100 shares.</p>
-        <p>The typical move is one standard deviation by expiry. The chance of profit follows from the inputs above. It is not a forecast.</p>
-        <p>The formulas match my <a href="https://github.com/alexander-lombardo/options-builder">pricing toolkit on GitHub</a>, which adds live option chains and Monte Carlo simulation. My research on real stocks is private and has been tested only through simulated (paper) trading.</p>
-      </div>
+
+      <section class="method prose">
+        <h2>Method and limits</h2>
+        <h3>How I did it</h3>
+        <p>The prices use the Black-Scholes model for options that can only be exercised at expiry. The results were checked against a separate calculation in Python, including very short, long and volatile cases.</p>
+        <h3>What it leaves out</h3>
+        <p>There are no dividends or fees, and every strike has the same volatility. The typical move is one standard deviation by expiry. The chance of profit follows from the inputs and is not a forecast. Amounts are per share, and one US contract usually covers 100 shares.</p>
+      </section>
+
+      <nav class="downloads" aria-label="Project files"><a href="https://github.com/alexander-lombardo/options-builder">Pricing toolkit on GitHub</a></nav>
+      <p class="next">Next project: <a href="../hotel-fpa/">A full hotel would still have missed its December budget</a></p>
     </main>
     <footer class="site-foot">
-      <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
+      <div class="wrap">
+        <nav aria-label="Contact"><a href="mailto:alexander.h.lombardo@gmail.com">Email</a><a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a><a href="../../public/Alexander-Lombardo-Resume.html">Resume</a></nav>
+        <span>Nothing on this site is investment advice.</span>
+      </div>
     </footer>
     <script src="options.js"></script>
   </body>

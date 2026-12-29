@@ -1,93 +1,130 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hotel payment reconciliation | Alexander Lombardo</title>
-<meta name="description" content="Follow a $100 gap from a hotel’s month-end close to the next card settlement. Compare two dates and inspect the SQL behind the simulated case.">
-<link rel="canonical" href="https://alexanderhlombardo.com/projects/hotel-reconciliation/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Why was the hotel deposit $100 short?">
-<meta property="og:description" content="A $180 settlement changed a shortfall into a surplus. Five discrepancies still needed investigation. Explore the simulated ledger and SQL.">
-<meta property="og:url" content="https://alexanderhlombardo.com/projects/hotel-reconciliation/">
-<meta property="og:image" content="https://alexanderhlombardo.com/brand/share.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
-<style>
-*{box-sizing:border-box}body{background:#0a0b0d;color:#f5f7fa;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;margin:0}main{width:min(1050px,93%);margin:0 auto;padding:32px 0 62px}header{display:flex;justify-content:space-between;border-bottom:1px solid #35404d;padding:0 0 14px;color:#9dbfff;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
-h1{font-size:clamp(32px,4vw,52px);line-height:1.09;font-weight:450;letter-spacing:-.038em;margin:30px 0 14px}h2{font-size:20px;font-weight:500;margin:23px 0 12px}p{color:#c9ced6;max-width:83ch;margin:0 0 18px}p.lead{font-size:18px}
-input{position:absolute;opacity:0}label{display:inline-block;cursor:pointer;font-weight:500;font-size:15px;border:1px solid #46505e;border-radius:7px;padding:8px 17px;margin:4px 6px 0 0}input:focus-visible+label{outline:3px solid white;outline-offset:3px}input:checked+label{background:#a5c7ff;color:#0a1727;border-color:#a5c7ff}#nov:checked~.after,#dec:checked~.close{display:none}
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);background:#151920;border-top:1px solid #37424f;padding:15px 19px;gap:16px;color:#b4bfce;font-size:14px}strong{color:white;display:block;font-size:clamp(23px,2.4vw,32px);font-weight:500;letter-spacing:-.03em}
-table,.numbers{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;border-bottom:1px solid #28313e;padding:10px 8px}th{font-weight:400;color:#b0bed1;font-size:14px}td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}td:last-child,th:last-child{width:44%;padding-left:25px}caption{text-align:left;color:#acb5c3;padding-top:17px;font-size:13px}small{display:block;color:#b7c1d1;font-size:13px}b{font-weight:500}td:first-child b{font:14px monospace}.neg{color:#ffb59e}.pos,.check{color:#85dfc5}.check{font-size:14px;margin:12px 0 25px}
-article,details{border-top:1px solid #35404d;margin-top:18px}summary{cursor:pointer;color:#a5c7ff;padding:15px 0}pre{overflow:auto;padding:18px;background:#151920;font-size:13px}
-@media(max-width:760px){.numbers{grid-template-columns:1fr 1fr}main{padding-top:16px}header{font-size:10px}td,th{padding:9px 3px;font-size:12px}td:first-child small{max-width:102px;font-size:12px}td:first-child b{font-size:12px}tr{display:grid;grid-template-columns:1.23fr 1fr 1.1fr 1fr}td:last-child{grid-column:1/-1;width:100%;padding:0 3px 9px}th:last-child{display:none}td:not(:last-child){border:0}small{font-size:12px}.lead{font-size:16px!important}}
-@media print{body,main{background:white;color:black;padding:0;width:100%;font-size:12px}*{color:black!important;background:white!important}section,article,tr{break-inside:avoid}label,input,details{display:none}.close,.after{display:block!important}}
-header{gap:8px;flex-wrap:wrap}
-a{color:#a5c7ff;text-underline-offset:.2em}
-a:hover{color:#fff}
-a:focus-visible,summary:focus-visible{outline:2px solid #a5c7ff;outline-offset:4px}
-.back{display:inline-block;margin-bottom:20px;font-size:15px}
-footer{border-top:1px solid #35404d;margin-top:18px}
-footer nav{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:15px}
-@media(max-width:390px){.numbers{padding:12px;gap:10px}.numbers strong{font-size:20px}label{padding:8px 10px;font-size:14px}}
-</style></head><body><main>
-<a class="back" href="../../#projects">← Alexander Lombardo · All projects</a>
-<header><span>Hotel operations / SQL</span><span>Simulated data · 2026</span></header>
-<h1>Why was the deposit $100 short?</h1>
-<p class="lead">One $180 sale settled the next day. That changed the gap to an $80 surplus, with five items still open. Compare the two dates to see which transaction cleared.</p>
-<input id="nov" name="date" type="radio" checked><label for="nov">Nov 30 close</label>
-<input id="dec" name="date" type="radio"><label for="dec">Dec 1 follow-up</label>
-<div class="close"><section><h2>November 30 · Month-end close</h2>
-    <div class="numbers"><div>Processor<strong>$47,089.95</strong></div>
-    <div>Hotel ledger<strong>$47,189.95</strong></div>
-    <div>Net difference<strong>−$100.00</strong></div>
-    <div>Open items<strong>6</strong></div></div>
-    <table><caption>Open items in USD · A dash means the reference is absent.</caption>
-    <thead><tr><th>Reference</th><th>Hotel</th><th>Processor</th><th>Gap</th><th>Owner and next check</th></tr></thead>
-    <tbody><tr><td><b>TX0300</b><small>Sale missing</small></td>
-        <td>$180.00</td><td>—</td>
-        <td class="neg">−$180.00</td>
-        <td><b>Night auditor</b><small>Check capture status and the next settlement batch.</small></td></tr><tr><td><b>TX0035</b><small>Multiple settlements</small></td>
-        <td>$140.00</td><td>$280.00</td>
-        <td class="pos">+$140.00</td>
-        <td><b>Payments team</b><small>Compare both settlement IDs with the signed receipt.</small></td></tr><tr><td><b>TX0210</b><small>Sale missing</small></td>
-        <td>$125.00</td><td>—</td>
-        <td class="neg">−$125.00</td>
-        <td><b>Night auditor</b><small>Check capture status and the next settlement batch.</small></td></tr><tr><td><b>TX0106</b><small>Refund missing</small></td>
-        <td>−$80.00</td><td>—</td>
-        <td class="pos">+$80.00</td>
-        <td><b>Guest services</b><small>Verify the refund status before issuing a second credit.</small></td></tr><tr><td><b>TX0079</b><small>Amount mismatch</small></td>
-        <td>$215.00</td><td>$155.00</td>
-        <td class="neg">−$60.00</td>
-        <td><b>Front desk</b><small>Compare receipt, authorization and final capture.</small></td></tr><tr><td><b>TX0510</b><small>Processor only</small></td>
-        <td>—</td><td>$45.00</td>
-        <td class="pos">+$45.00</td>
-        <td><b>Accounting</b><small>Search for a missing or mistyped hotel reference.</small></td></tr></tbody></table>
-    <p class="check">✓ The rows add up to −$100.00. Their absolute differences total $630.00.</p></section></div><div class="after"><section><h2>December 1 · After the next batch</h2>
-    <div class="numbers"><div>Processor<strong>$47,269.95</strong></div>
-    <div>Hotel ledger<strong>$47,189.95</strong></div>
-    <div>Net difference<strong>+$80.00</strong></div>
-    <div>Open items<strong>5</strong></div></div>
-    <table><caption>Open items in USD · A dash means the reference is absent.</caption>
-    <thead><tr><th>Reference</th><th>Hotel</th><th>Processor</th><th>Gap</th><th>Owner and next check</th></tr></thead>
-    <tbody><tr><td><b>TX0035</b><small>Multiple settlements</small></td>
-        <td>$140.00</td><td>$280.00</td>
-        <td class="pos">+$140.00</td>
-        <td><b>Payments team</b><small>Compare both settlement IDs with the signed receipt.</small></td></tr><tr><td><b>TX0210</b><small>Sale missing</small></td>
-        <td>$125.00</td><td>—</td>
-        <td class="neg">−$125.00</td>
-        <td><b>Night auditor</b><small>Check capture status and the next settlement batch.</small></td></tr><tr><td><b>TX0106</b><small>Refund missing</small></td>
-        <td>−$80.00</td><td>—</td>
-        <td class="pos">+$80.00</td>
-        <td><b>Guest services</b><small>Verify the refund status before issuing a second credit.</small></td></tr><tr><td><b>TX0079</b><small>Amount mismatch</small></td>
-        <td>$215.00</td><td>$155.00</td>
-        <td class="neg">−$60.00</td>
-        <td><b>Front desk</b><small>Compare receipt, authorization and final capture.</small></td></tr><tr><td><b>TX0510</b><small>Processor only</small></td>
-        <td>—</td><td>$45.00</td>
-        <td class="pos">+$45.00</td>
-        <td><b>Accounting</b><small>Search for a missing or mistyped hotel reference.</small></td></tr></tbody></table>
-    <p class="check">✓ The rows add up to +$80.00. Their absolute differences total $450.00.</p></section></div>
-<article><h2>Note to the controller</h2>
-<p>At the November close, card settlements fell $100 short of the hotel ledger. The $180 settlement for TX0300 arrived on December 1 and explains the change to an $80 surplus. Five differences remain, totaling $450 in absolute value. First, ask payments operations to verify the two $140 settlements on TX0035. Have guest services trace the $80 refund before anyone issues another credit. Then check the missing sale, the partial settlement and the processor record with no hotel entry. Keep the five items open until receipts and batch records support each correction. The $80 surplus alone cannot tell us which records are accurate.</p></article>
-<details><summary>Guest reply · TX0035</summary><p>Thanks for flagging the two $140 entries. I understand why that’s concerning. I can see one charge in the hotel ledger and two settlement records. Our payments team will compare those entries with the original receipt. I’ll update you by 3 pm Eastern today, even if the review is still underway. You don’t need to send your card details.</p></details>
-<details><summary>How the SQL works · View query</summary><p>Each file contains 300 simulated rows. The query adds signed cents by reference before joining the files, so two settlements cannot double the hotel sale. It keeps references missing on either side. The gap equals processor minus hotel. The model assumes zero fees and no opening balances.</p><pre><code>-- Reconcile the two reports at each cutoff. A positive gap means more
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Hotel card reconciliation | Alexander Lombardo</title>
+    <meta name="description" content="A hotel's card settlements were $100 short at month end. The reconciliation, the five open items in the order I would chase them, and the SQL. Simulated data.">
+    <link rel="canonical" href="https://alexanderhlombardo.com/projects/hotel-reconciliation/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://alexanderhlombardo.com/projects/hotel-reconciliation/">
+    <meta property="og:title" content="Why card settlements were $100 short">
+    <meta property="og:description" content="One $180 sale settled a day late. Behind it were five open items worth $450. The reconciliation, recommendations and the SQL, on simulated data.">
+    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alexander Lombardo, finance graduate focused on hotels and rental property">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../brand/icon-32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../brand/icon-48.png" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
+    <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+    <link rel="preload" href="../../stylesheets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../stylesheets/styles.css">
+    <style>
+      .data small{display:block;color:var(--muted);font-size:14px}
+      .data .group th{padding-top:18px;color:var(--ink);font-size:15px;font-weight:600}
+      .chase li{margin-bottom:14px}
+      .nb{white-space:nowrap}
+      pre{overflow-x:auto;margin:0 0 16px;padding:18px 20px;background:var(--panel);color:var(--ink);font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+      details{margin:0 0 16px;font-size:16px}
+      summary{padding:8px 0;color:var(--accent);font-weight:600;cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="" width="34" height="34">Alexander Lombardo</a>
+        <nav aria-label="Main">
+          <a href="../../#projects" aria-current="true">Projects</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../#career">Career</a>
+          <a href="../../#contact">Contact</a>
+          <a href="../../public/Alexander-Lombardo-Resume.html">Resume</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap article">
+      <h1>Why card settlements were $100 short</h1>
+      <p class="dek">One $180 sale settled a day late. Once it cleared, the $100 shortfall became an $80 overage, with five open items worth $450 in all.</p>
+
+      <dl class="summary">
+        <div><dt>Data</dt><dd>Simulated. 300 hotel transactions and 300 card settlements, November 1 to December 1, 2026. No real guests or payments.</dd></div>
+        <div><dt>Tools</dt><dd>SQL (SQLite), with a Python script that stops if the totals do not tie</dd></div>
+        <div class="wide"><dt>Main recommendation</dt><dd>Chase the duplicate charge, the missing refund and the charge with no hotel record first. In each, a guest may be owed money.</dd></div>
+      </dl>
+
+      <figure class="chart">
+        <figcaption>Six differences worth $630 netted to a $100 gap<span>Card settlements less hotel ledger at the November 30 close, US dollars</span></figcaption>
+        <ol class="hbars" style="--min:-200;--max:200;--label:230px;--amount:64px;--row:54px;--pad:15px">
+        <li><span>TX0300<small>Sale settled on December 1</small></span><span class="track" style="--from:0;--to:-180" aria-hidden="true"></span><strong>−$180</strong></li>
+        <li class="focus"><span>TX0035<small>One sale, settled twice</small></span><span class="track" style="--from:0;--to:140" aria-hidden="true"></span><strong>+$140</strong></li>
+        <li class="focus"><span>TX0210<small>Sale never settled</small></span><span class="track" style="--from:0;--to:-125" aria-hidden="true"></span><strong>−$125</strong></li>
+        <li class="focus"><span>TX0106<small>Refund never settled</small></span><span class="track" style="--from:0;--to:80" aria-hidden="true"></span><strong>+$80</strong></li>
+        <li class="focus"><span>TX0079<small>Settled for less than the sale</small></span><span class="track" style="--from:0;--to:-60" aria-hidden="true"></span><strong>−$60</strong></li>
+        <li class="focus"><span>TX0510<small>Settlement with no hotel entry</small></span><span class="track" style="--from:0;--to:45" aria-hidden="true"></span><strong>+$45</strong></li>
+        <li class="scale" aria-hidden="true"><span></span><span class="track"><span style="--at:-200">−$200</span><span style="--at:0">$0</span><span style="--at:200">$200</span></span></li>
+        </ol>
+        <p class="source">Grey cleared on December 1. Blue was still open. Simulated data.</p>
+      </figure>
+
+      <h2>The reconciliation</h2>
+      <p>I start from the hotel ledger, list every difference, and end at the amount the card processor settled.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Reconciliation of the hotel ledger to card settlements">
+        <table class="data">
+          <thead><tr><th scope="col">US dollars</th><th scope="col">Nov 30 close</th><th scope="col">Dec 1</th></tr></thead>
+          <tbody>
+            <tr class="total"><th scope="row">Hotel ledger</th><td>$47,189.95</td><td>$47,189.95</td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="3">Timing</th></tr>
+            <tr><th scope="row">TX0300, sale settled on December 1<small>Hotel $180.00, card none</small></th><td>−$180.00</td><td>cleared</td></tr>
+            <tr class="group"><th scope="rowgroup" colspan="3">Open items to investigate</th></tr>
+            <tr><th scope="row">TX0035, one sale, settled twice<small>Hotel $140.00, card $280.00</small></th><td>+$140.00</td><td>+$140.00</td></tr>
+            <tr><th scope="row">TX0106, refund never settled<small>Hotel −$80.00, card none</small></th><td>+$80.00</td><td>+$80.00</td></tr>
+            <tr><th scope="row">TX0510, settlement with no hotel entry<small>Hotel none, card $45.00</small></th><td>+$45.00</td><td>+$45.00</td></tr>
+            <tr><th scope="row">TX0210, sale never settled<small>Hotel $125.00, card none</small></th><td>−$125.00</td><td>−$125.00</td></tr>
+            <tr><th scope="row">TX0079, settled for less than the sale<small>Hotel $215.00, card $155.00</small></th><td>−$60.00</td><td>−$60.00</td></tr>
+            <tr class="total"><th scope="row">Card settlements</th><td>$47,089.95</td><td>$47,269.95</td></tr>
+            <tr class="total"><th scope="row">Net difference</th><td>−$100.00</td><td>+$80.00</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Check: the six differences at close add up to <span class="nb">−$100</span>, and to $630 ignoring signs. The five left on December 1 add up to <span class="nb">+$80</span>, and to $450 ignoring signs.</p>
+
+      <h2>Recommendations</h2>
+      <p>This is the order I would chase the five open items. Those where a guest may be owed money come first, then cash the hotel has not collected.</p>
+      <ol class="chase"><li><strong>TX0035, $140. One sale, settled twice.</strong> The guest may have paid twice, and a duplicate charge can turn into a dispute. Match both settlements, S2035 and S2036, to the signed receipt before refunding one.<br><span class="note">Ask: payments team</span></li>
+        <li><strong>TX0106, $80. Refund never settled.</strong> A guest may still be waiting for this money. Confirm the status with the processor before anyone issues a second refund.<br><span class="note">Ask: guest services</span></li>
+        <li><strong>TX0510, $45. Settlement with no hotel entry.</strong> A card was charged $45 and the hotel has no record of why. It may be a mistyped reference, or a guest charged by mistake. Find the stay behind it before posting it to revenue.<br><span class="note">Ask: accounting</span></li>
+        <li><strong>TX0210, $125. Sale never settled.</strong> The sale was nine days old at close, so this is not a normal overnight delay. Check whether the charge was ever captured. If it was not, the hotel has not been paid.<br><span class="note">Ask: night auditor</span></li>
+        <li><strong>TX0079, $60. Settled for less than the sale.</strong> The hotel posted $215 and the card settled $155. The receipt will show which side is wrong.<br><span class="note">Ask: front desk</span></li></ol>
+      <p>TX0300 settled on December 1 and needs nothing more. I would not post a correcting entry for the other five until a receipt or batch record supports it.</p>
+
+      <h2>The SQL</h2>
+      <p>The query adds up each side by reference before it joins them. If it joined first, the two settlements on TX0035 would count the hotel’s sale twice. It then keeps references that appear on only one side and labels each difference.</p>
+      <pre tabindex="0" role="region" aria-label="Main part of the SQL query"><code>book AS (
+    SELECT as_of, reference, count(*) AS entries, sum(amount_cents) AS book_cents
+    FROM cutoffs JOIN hotel ON posted &lt;= as_of
+    GROUP BY as_of, reference
+),
+card AS (
+    SELECT as_of, reference, count(*) AS payments, sum(amount_cents) AS card_cents
+    FROM cutoffs JOIN processor ON settled &lt;= as_of
+    GROUP BY as_of, reference
+),
+-- ...
+    CASE
+        WHEN entries = 0 THEN &#x27;Processor only&#x27;
+        WHEN payments = 0 AND book_cents &lt; 0 THEN &#x27;Refund missing&#x27;
+        WHEN payments = 0 THEN &#x27;Sale missing&#x27;
+        WHEN payments &gt; 1 THEN &#x27;Multiple settlements&#x27;
+        WHEN gap_cents &lt;&gt; 0 THEN &#x27;Amount mismatch&#x27;
+        ELSE &#x27;Matched&#x27;
+    END AS finding</code></pre>
+      <details><summary>Show the full query</summary><pre tabindex="0"><code>-- Reconcile the two reports at each cutoff. A positive gap means more
 -- settled than the hotel recorded. Refunds already have a negative sign.
 WITH cutoffs(as_of) AS (
     VALUES (&#x27;2026-11-30&#x27;), (&#x27;2026-12-01&#x27;)
@@ -130,15 +167,30 @@ SELECT *,
 FROM matched
 ORDER BY as_of, abs(gap_cents) DESC, reference;
 </code></pre></details>
-<footer>
-<h2>Reproduce the analysis</h2>
-<p>All records are fictional. Amounts in the CSV files are in US cents. Filter the exceptions by date to avoid counting an open item twice.</p>
-<nav aria-label="Project files">
-  <a href="hotel.csv" download>Hotel ledger (CSV)</a>
-  <a href="processor.csv" download>Card settlements (CSV)</a>
-  <a href="exceptions.csv" download>Exceptions (CSV)</a>
-  <a href="reconcile.sql" download>SQL query</a>
-  <a href="readme.txt">Build instructions</a>
-</nav>
-</footer>
-</main></body></html>
+
+      <section class="method">
+        <h2>Method and limits</h2>
+        <h3>How I checked it</h3>
+        <p>The build script loads both files, runs the query for each date and stops unless three things agree: the open items add up to the net difference, the hotel column equals the ledger total, and the card column equals the settlement total.</p>
+        <h3>What it leaves out</h3>
+        <p>The data is simulated, so the errors were built in. It compares the hotel ledger with card settlements only. There is no bank statement, so it does not show whether the cash reached the bank. There are no processor fees, chargebacks or opening balances.</p>
+        <p>All but one of the matched settlements clear on the day the hotel posted them, which is tidier than real life. A real reconciliation would have more timing differences, and would need matching by date and card type when references are missing.</p>
+      </section>
+
+      <nav class="downloads" aria-label="Project files">
+        <a href="exceptions.csv" download>Open items (CSV)</a>
+        <a href="reconcile.sql" download>SQL query</a>
+        <a href="hotel.csv" download>Hotel ledger (CSV)</a>
+        <a href="processor.csv" download>Card settlements (CSV)</a>
+        <a href="readme.txt">Build notes</a>
+      </nav>
+      <p class="next">Next project: <a href="../underwriting-sample.html">At today’s rent, this two-family is worth up to $243,200</a></p>
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <nav aria-label="Contact"><a href="mailto:alexander.h.lombardo@gmail.com">Email</a><a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a><a href="../../public/Alexander-Lombardo-Resume.html">Resume</a></nav>
+        <span>Nothing on this site is investment advice.</span>
+      </div>
+    </footer>
+  </body>
+</html>

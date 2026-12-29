@@ -3,29 +3,37 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hotel profit review | Alexander Lombardo</title>
-    <meta name="description" content="Would 1,104 more room nights have erased a Jacksonville hotel's December 2025 loss? An independent FP&amp;A case study with an Excel model and one-page report.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Hotel budget review | Alexander Lombardo</title>
+    <meta name="description" content="Selling every unsold room would have left this 166-room hotel about $59,000 short of its December 2025 profit budget. Excel model, SQL checks and recommendations.">
     <link rel="canonical" href="https://alexanderhlombardo.com/projects/hotel-fpa/">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://alexanderhlombardo.com/projects/hotel-fpa/">
-    <meta property="og:title" content="Would selling the missing room nights have erased the loss?">
-    <meta property="og:description" content="A hotel improved gross operating profit by $216,776 in a year and still missed budget by $271,036.">
-    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
-    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share.png">
+    <meta property="og:title" content="A full hotel would still have missed its December budget">
+    <meta property="og:description" content="Selling all 2,173 unsold room nights at the actual $97.53 rate, with no added cost, would have left profit about $59,000 under budget.">
+    <meta property="og:image" content="https://alexanderhlombardo.com/brand/share-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Alexander Lombardo, finance graduate focused on hotels and rental property">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../../favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../brand/icon-32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="../../brand/icon-48.png" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="../../brand/icon.svg">
     <link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&amp;display=swap">
+    <link rel="preload" href="../../stylesheets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../stylesheets/styles.css">
+    <style>@media (max-width:620px){.data{font-size:14px}.data thead th{font-size:14px}.data th,.data td{padding-left:8px}}
+      .data .part th{padding-left:16px}</style>
+    <noscript><style>#breakeven{display:none}</style></noscript>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="brand" href="../../"><img src="../../brand/logo-light.svg" alt="" width="52" height="52">Alexander Lombardo</a>
+        <a class="brand" href="../../"><img src="../../brand/logo.svg" alt="" width="34" height="34">Alexander Lombardo</a>
         <nav aria-label="Main">
-          <a href="../../#projects" aria-current="location">Projects</a>
+          <a href="../../#projects" aria-current="true">Projects</a>
           <a href="../../writing/">Writing</a>
           <a href="../../#career">Career</a>
           <a href="../../#contact">Contact</a>
@@ -33,82 +41,105 @@
         </nav>
       </div>
     </header>
-    <main id="main" class="wrap article hotel">
-      <article>
-        <p class="note">Jacksonville, Florida, December 2025</p>
-        <h1>Would selling the missing room nights have erased the loss?</h1>
-        <p class="dek"><strong>Almost.</strong> At an illustrative $95 rate and $30 cost per extra night, selling all 1,104 missing room nights would still have left an $822 loss.</p>
-        <div class="actions">
-          <a href="Deerwood-Dec-2025.pdf">One-page report (PDF)</a>
-          <a href="Deerwood-Dec-2025.xlsx" download>Download model (Excel)</a>
-        </div>
+    <main id="main" class="wrap article">
+      <h1>A full hotel would still have missed its December budget</h1>
+      <p class="dek">Selling all 2,173 unsold room nights at the actual $97.53 rate, with no added cost, would have left gross operating profit (GOP) at $139,351. That is about $59,000 short of the $198,454 budget, before any extra food and beverage income.</p>
 
-        <h2>Why a better year still missed budget</h2>
-        <p>Delta Hotels by Marriott Jacksonville Deerwood reported a gross operating loss of $72,582 in December. Gross operating profit (GOP) improved by $216,776 from a year earlier, almost entirely because costs fell. Revenue rose just $682.</p>
-        <p>The budget called for a $198,454 profit. The hotel sold 2,973 room nights against a plan of 4,077, and the average rate fell about $37 short of plan. Together, those two differences explain $259,854 of the $271,036 shortfall.</p>
+      <dl class="summary">
+        <div><dt>Study</dt><dd>Independent. A 166-room hotel in the Southeast, December 2025. I have never worked for it.</dd></div>
+        <div><dt>Source</dt><dd>From a monthly report that was posted online. The link no longer opens, so I leave out the hotel’s name.</dd></div>
+        <div class="wide"><dt>Main recommendation</dt><dd>Ask what was meant to bring in 1,103 more individual-traveler nights than the December before. The budget had only 18 more group nights.</dd></div>
+      </dl>
 
-        <figure class="bridge" aria-labelledby="bridge-title">
-          <figcaption id="bridge-title">From budgeted to actual gross operating profit</figcaption>
-          <div class="bridge-axis" aria-hidden="true"><span>−$150k</span><span>$0</span><span>+$200k</span></div>
-          <ol>
-            <li class="total">
-              <span>Budgeted GOP</span><span class="track" aria-hidden="true" style="--from:0;--to:198454"></span>
-              <strong>$198,454</strong>
-            </li>
-            <li class="loss">
-              <span>Room nights sold</span><span class="track" aria-hidden="true" style="--from:198454;--to:49575"></span>
-              <strong>−$148,879</strong>
-            </li>
-            <li class="loss">
-              <span>Room rate</span><span class="track" aria-hidden="true" style="--from:49575;--to:-61400"></span>
-              <strong>−$110,975</strong>
-            </li>
-            <li class="loss">
-              <span>Other revenue</span><span class="track" aria-hidden="true" style="--from:-61400;--to:-133513"></span>
-              <strong>−$72,113</strong>
-            </li>
-            <li class="gain">
-              <span>Department costs</span><span class="track" aria-hidden="true" style="--from:-133513;--to:-51306"></span>
-              <strong>+$82,207</strong>
-            </li>
-            <li class="loss">
-              <span>Shared costs</span><span class="track" aria-hidden="true" style="--from:-51306;--to:-72582"></span>
-              <strong>−$21,276</strong>
-            </li>
-            <li class="total">
-              <span>Actual GOP</span><span class="track" aria-hidden="true" style="--from:0;--to:-72582"></span>
-              <strong>−$72,582</strong>
-            </li>
-          </ol>
-          <p>The room rate step takes GOP from a $49,575 profit to a $61,400 loss. The average rate reflects both pricing and the mix of guests. Other revenue combines food and beverage, other departments and miscellaneous income. Figures are rounded to the nearest dollar.</p>
-        </figure>
+      <figure class="chart">
+        <figcaption>Selling every room closes most of the gap to budget<span>GOP, December 2025, US dollars</span></figcaption>
+        <ol class="hbars" style="--min:-100000;--max:200000;--label:236px;--amount:84px;--row:54px;--pad:15px">
+          <li class="total"><span>Actual</span><span class="track" style="--from:0;--to:-72582" aria-hidden="true"></span><strong>−$72,582</strong></li>
+          <li><span>1,104 missing nights sold<small>at $97.53, less $30 cost each</small></span><span class="track" style="--from:0;--to:1971" aria-hidden="true"></span><strong>$1,971</strong></li>
+          <li class="focus"><span>All 2,173 unsold nights sold<small>at $97.53, no added cost</small></span><span class="track" style="--from:0;--to:139351" aria-hidden="true"></span><strong>$139,351</strong></li>
+          <li class="total"><span>Budget</span><span class="track" style="--from:0;--to:198454" aria-hidden="true"></span><strong>$198,454</strong></li>
+          <li class="scale" aria-hidden="true"><span></span><span class="track"><span style="--at:-100000">−$100k</span><span style="--at:0">$0</span><span style="--at:100000">$100k</span><span style="--at:200000">$200k</span></span></li>
+        </ol>
+        <p class="source">GOP is before management fees, property tax, insurance and debt. Missing nights are the gap between 4,077 budgeted and 2,973 sold.</p>
+      </figure>
 
-        <h2>What I would do</h2>
-        <p>I would ask the controller why shared costs ran $21,276 over budget. Then I would check demand by date with the revenue manager and target nights when a new booking would leave at least $65.75 after added costs without displacing a higher-paying guest.</p>
-        <p>At $95 less $30 in costs, those 1,104 nights contribute $71,760. Raising the rate to <strong>$95.75</strong> would break even. At the original $65 margin, reaching budget would take 4,170 extra nights. Only 2,173 went unsold.</p>
+      <h2>What took profit from budget to a loss</h2>
+      <figure class="bridge" aria-labelledby="bridge-title">
+        <figcaption id="bridge-title">The hotel finished $271,036 below its profit budget<span>GOP, US dollars. Undistributed costs are administration, sales, maintenance and utilities.</span></figcaption>
+        <div class="bridge-axis" aria-hidden="true"><span>−$150k</span><span>$0</span><span>+$200k</span></div>
+        <ol>
+          <li class="total"><span>Budgeted GOP</span><span class="track" aria-hidden="true" style="--from:0;--to:198454"></span><strong>$198,454</strong></li>
+          <li class="loss"><span>Room nights sold</span><span class="track" aria-hidden="true" style="--from:198454;--to:49575"></span><strong>−$148,879</strong></li>
+          <li class="loss"><span>Room rate</span><span class="track" aria-hidden="true" style="--from:49575;--to:-61400"></span><strong>−$110,975</strong></li>
+          <li class="loss"><span>Other revenue</span><span class="track" aria-hidden="true" style="--from:-61400;--to:-133513"></span><strong>−$72,113</strong></li>
+          <li class="gain"><span>Department costs</span><span class="track" aria-hidden="true" style="--from:-133513;--to:-51306"></span><strong>+$82,207</strong></li>
+          <li class="loss"><span>Undistributed costs</span><span class="track" aria-hidden="true" style="--from:-51306;--to:-72582"></span><strong>−$21,276</strong></li>
+          <li class="total"><span>Actual GOP</span><span class="track" aria-hidden="true" style="--from:0;--to:-72582"></span><strong>−$72,582</strong></li>
+        </ol>
+        <p>Blue steps cut profit and grey steps add to it. The rate step includes any change in guest mix. Other revenue is food and beverage, other departments and miscellaneous income.</p>
+      </figure>
+      <p>Room revenue came in $259,854 under budget: fewer nights and a lower rate. Department costs were $82,207 lower, but that came with fewer guests. Rooms cost $43.15 per occupied room, against $39.26 budgeted.</p>
 
-        <h2>Try your own numbers</h2>
-        <p>Change the extra nights, the rate or the cost to see whether December breaks even.</p>
-        <noscript><p>The calculator needs JavaScript. The Excel model has the same test.</p></noscript>
-        <form class="controls" id="breakeven" hidden>
-          <label>Extra nights sold<input type="number" id="be-nights" value="1104" min="0" max="2173" step="1" required></label>
-          <label>Rate per night ($)<input type="number" id="be-rate" value="95" min="0" max="1000" step="any" required></label>
-          <label>Cost per night ($)<input type="number" id="be-cost" value="30" min="0" max="1000" step="any" required></label>
-        </form>
-        <p class="message" id="be-message" role="status"></p>
-        <div class="panel" id="be-results" hidden>
-          <p class="answer" id="be-answer" aria-live="polite"></p>
-          <dl class="results" id="be-figures"></dl>
-        </div>
+      <h2>The budget and the December before</h2>
+      <p>The budget assumed 1,121 more room nights than December 2024, at a 34% higher rate. Individual travelers were 1,103 of those nights. The hotel ended up selling 17 more nights than the year before, at a lower rate, and revenue rose $682.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Key figures">
+        <table class="data">
+          <thead><tr><th scope="col">Key figures</th><th scope="col">Dec 2024</th><th scope="col">Budget</th><th scope="col">Dec 2025</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Room nights sold</th><td>2,956</td><td>4,077</td><td>2,973</td></tr>
+            <tr class="part"><th scope="row">Individual travelers</th><td>1,990</td><td>3,093</td><td>2,271</td></tr>
+            <tr class="part"><th scope="row">Groups</th><td>966</td><td>984</td><td>702</td></tr>
+            <tr><th scope="row">Occupancy</th><td>57.4%</td><td>79.2%</td><td>57.8%</td></tr>
+            <tr><th scope="row">Average daily rate</th><td>$100.72</td><td>$134.85</td><td>$97.53</td></tr>
+            <tr><th scope="row">Rooms cost per occupied room</th><td>$48.97</td><td>$39.26</td><td>$43.15</td></tr>
+            <tr><th scope="row">Total revenue</th><td>$320,465</td><td>$653,114</td><td>$321,147</td></tr>
+            <tr class="total"><th scope="row">GOP</th><td>−$289,358</td><td>$198,454</td><td>−$72,582</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-        <h2>Assumptions and limits</h2>
-        <p>The model assumes all 166 rooms were available for 31 days, existing rates and fixed costs stayed the same, and extra guests added no food or beverage profit. Monthly totals cannot show which dates had demand or how much an extra stay would cost.</p>
-        <p>I used SQL to reconcile 51 figures from a saved extract of the hotel’s December 2025 asset management report (sections II, IV and V). The Excel model includes 30 checks. The original report link returned “Access Denied,” so I could not compare the extract with the PDF. To test your own assumptions, change the yellow cells on the Break-even sheet.</p>
-        <p><em>Independent case study by Alexander Lombardo. No affiliation with Marriott, the hotel, its owners or its manager.</em></p>
-      </article>
+      <h2>Recommendations</h2>
+      <ol>
+        <li>Ask what was meant to bring in 1,103 more individual-traveler nights than December 2024. Groups were budgeted almost flat, 984 nights against 966, so they do not explain the rise. If the reason no longer holds, lower the forecast for the months ahead.</li>
+        <li>Look at groups separately. They brought 702 nights, 264 fewer than the December before.</li>
+        <li>Ask the controller for a breakdown of undistributed costs. They ran $21,276 over budget although fewer rooms sold than planned. They were also $173,289 lower than December 2024, so I would check whether that month held a one-time cost.</li>
+      </ol>
+
+      <h2>Test other volumes, rates and costs</h2>
+      <p>The calculator starts from the 1,104 missing nights at the actual rate. The $30 cost per night is my assumption. The data gives it some support: rooms costs came in $31,772 under budget on 1,104 fewer nights, or $28.78 a night.</p>
+      <noscript><p>The calculator needs JavaScript. The Excel model has the same test.</p></noscript>
+      <form class="controls" id="breakeven" hidden>
+        <label>Extra nights sold<input type="number" id="be-nights" value="1104" min="0" max="2173" step="1" inputmode="numeric" required></label>
+        <label>Rate per night ($)<input type="number" id="be-rate" value="97.53" min="0" max="1000" step="any" inputmode="decimal" required></label>
+        <label>Cost per night ($)<input type="number" id="be-cost" value="30" min="0" max="1000" step="any" inputmode="decimal" required></label>
+      </form>
+      <p class="message" id="be-message" role="status"></p>
+      <div class="panel" id="be-results" hidden>
+        <p class="answer" id="be-answer" aria-live="polite"></p>
+        <dl class="results" id="be-figures"></dl>
+      </div>
+
+      <section class="method">
+        <h2>Method and limits</h2>
+        <h3>How I did it</h3>
+        <p>I loaded 51 reported figures into a SQL database and ran 27 checks. For example, the revenue lines add up to total revenue, and room revenue divided by nights gives the reported rate. All 27 passed. In Excel I split the room revenue shortfall into nights (1,104 fewer, valued at the budgeted rate) and rate ($37.33 lower, across the 2,973 nights sold).</p>
+        <h3>What it cannot show</h3>
+        <p>Monthly totals do not show whether anyone wanted these rooms on the nights they were empty, or which costs are fixed. I assume all 166 rooms were open for 31 days. At the actual $9.71 of food and beverage sales per room night, a full hotel would add about $21,000 of sales, which would not close the gap. I could not compare my saved figures with the report again.</p>
+        <p>I have no connection to the hotel, its owner or its manager.</p>
+      </section>
+
+      <nav class="downloads" aria-label="Project files">
+        <a href="hotel-budget-review.xlsx" download>Excel model</a>
+        <a href="hotel-budget-review.pdf">One-page report (PDF)</a>
+        <a href="hotel-budget-checks.sql" download>SQL checks</a>
+      </nav>
+      <p class="next">Next project: <a href="../hotel-reconciliation/">Why card settlements were $100 short</a></p>
     </main>
     <footer class="site-foot">
-      <div class="wrap"><span>Alexander Lombardo</span><span>Nothing on this site is investment advice.</span></div>
+      <div class="wrap">
+        <nav aria-label="Contact"><a href="mailto:alexander.h.lombardo@gmail.com">Email</a><a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">LinkedIn</a><a href="../../public/Alexander-Lombardo-Resume.html">Resume</a></nav>
+        <span>Nothing on this site is investment advice.</span>
+      </div>
     </footer>
     <script src="breakeven.js"></script>
   </body>

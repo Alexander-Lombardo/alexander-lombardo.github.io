@@ -7,7 +7,7 @@ This case study was created with AI assistance. All transactions are simulated. 
 Download hotel.csv, processor.csv, reconcile.sql, build.py and template.html from the project directory on GitHub.
 https://github.com/Alexander-Lombardo/alexander-lombardo.github.io/tree/main/projects/hotel-reconciliation
 
-Save those five files in one directory and run python3 build.py there. The script uses Python's built-in SQLite engine. It reads both CSV files, runs reconcile.sql and creates exceptions.csv and index.html. Open index.html in a browser to compare the two dates.
+Save those five files in one directory and run python3 build.py there. The script uses Python's built-in SQLite engine. It reads both CSV files, runs reconcile.sql and creates exceptions.csv and index.html. Open index.html in a browser to compare the two dates. The page uses the site's stylesheet, so a copy on your own computer opens without styling.
 
 Monetary columns in the CSV files use whole cents. Filter exceptions.csv by as_of to avoid counting the same issue twice across dates. The checks in build.py are specific to this case.
 

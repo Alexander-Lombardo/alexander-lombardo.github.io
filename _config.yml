@@ -1,0 +1,7 @@
+# GitHub Pages builds the site with Jekyll. These files stay in the repository but are not published.
+exclude:
+  - README.md
+  - tools/
+  - writing/_template.html
+  - projects/hotel-reconciliation/template.html
+  - projects/hotel-reconciliation/build.py

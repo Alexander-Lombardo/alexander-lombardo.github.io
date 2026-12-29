@@ -1,183 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alexander Lombardo — Resume</title>
+<title>Resume | Alexander Lombardo</title>
+<meta name="description" content="Resume of Alexander Lombardo, a finance graduate with hotel front desk experience, looking for an entry-level analyst or accounting role.">
+<link rel="canonical" href="https://alexanderhlombardo.com/public/Alexander-Lombardo-Resume.html">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://alexanderhlombardo.com/public/Alexander-Lombardo-Resume.html">
+<meta property="og:site_name" content="Alexander Lombardo">
+<meta property="og:title" content="Resume | Alexander Lombardo">
+<meta property="og:description" content="Finance graduate with hotel front desk experience, looking for an entry-level analyst or accounting role.">
+<meta property="og:image" content="https://alexanderhlombardo.com/brand/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alexander Lombardo, finance graduate focused on hotels and rental property">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="../brand/icon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="../brand/icon-48.png" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<link rel="preload" href="../stylesheets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../stylesheets/documents.css">
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: #eceef1;
-    padding: 24px 12px;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  /* Print sizes first. The screen gets larger type further down. */
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#fff;color:var(--text);font:400 9.1pt/1.36 var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet a{color:var(--accent);text-decoration:none}
+  .sheet a:hover{color:var(--accent-dark);text-decoration:underline}
+  .sheet{padding:.42in .6in;background:#fff}
+  h1{margin:0;color:var(--ink);font-size:23pt;font-weight:650;line-height:1.1;letter-spacing:-.025em}
+  .role{margin:3px 0 7px;color:var(--ink);font-size:11.5pt;font-weight:500}
+  .contact{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0;list-style:none;font-size:9.2pt}
+  h2{margin:10px 0 5px;padding-top:6px;border-top:1.5px solid var(--ink);color:var(--ink);font-size:11pt;font-weight:650;letter-spacing:-.005em}
+  p{margin:0;text-wrap:pretty}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:4px 18px;margin-top:5px;color:var(--ink)}
+  h2+.row{margin-top:0}
+  .row h3{margin:0;font-size:9.8pt;font-weight:650}
+  .row span{color:var(--muted);font-size:9pt;white-space:nowrap}
+  ul.points{margin:2px 0 0;padding-left:15px}
+  ul.points li{margin-bottom:1.5px;text-wrap:pretty}
+  dl{display:grid;grid-template-columns:1.25in 1fr;gap:2px 12px;margin:0}
+  dt{color:var(--ink);font-weight:650}
+  dd{margin:0}
+  .download{display:none}
+  @page{size:letter;margin:0}
+  @media screen{
+    body{background:var(--panel)}
+    main{width:min(900px,100% - 64px);margin:0 auto;padding:32px 0 64px}
+    .sheet{padding:52px 60px 56px;border:1px solid var(--rule)}
+    .download{display:block;margin:0 0 14px;font-size:16px;text-align:right}
+    .download a{color:var(--accent);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
   }
-  a { color: #1f3a5f; text-decoration: none; }
-  a:hover { color: #16293f; text-decoration: underline; }
-  .sheet {
-    width: 8.5in;
-    min-height: 11in;
-    margin: 0 auto;
-    background: #ffffff;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+  @media screen and (min-width:841px){
+    body{font-size:11pt;line-height:1.5}
+    h1{font-size:27pt}
+    .role{margin:6px 0 10px;font-size:14pt}
+    .contact{gap:4px 22px;font-size:11pt}
+    h2{margin:26px 0 10px;padding-top:12px;font-size:14pt}
+    .row{margin-top:14px}
+    .row h3{font-size:11.75pt}
+    .row span{font-size:11pt}
+    ul.points{margin-top:4px;padding-left:20px}
+    ul.points li{margin-bottom:4px}
+    dl{grid-template-columns:120px 1fr;gap:5px 16px}
   }
-  @page { size: letter; margin: 0; }
-  @media print {
-    body { background: #ffffff; padding: 0; }
-    .sheet { width: auto; min-height: 0; margin: 0; box-shadow: none; }
+  @media screen and (max-width:840px){
+    body{font-size:16px;line-height:1.5}
+    main{width:auto;padding:16px 0 0}
+    .download{margin:0 20px 14px;text-align:left}
+    .sheet{padding:28px 20px 40px;border-width:1px 0 0}
+    .contact{font-size:15px;overflow-wrap:anywhere}
+    h2{margin-top:24px;padding-top:12px;font-size:20px}
+    .row{margin-top:16px}
+    .row h3{font-size:16px}
+    .row span{font-size:15px}
+    ul.points{padding-left:20px}
+    ul.points li{margin-bottom:5px}
   }
+  @media screen and (max-width:600px){.row{flex-wrap:wrap}.row span{white-space:normal}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
-<header class="document-head">
-  <a class="brand" href="../"><img src="../brand/logo.svg" alt="" width="52" height="52">Alexander Lombardo</a>
-  <a href="../#projects">Projects</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../brand/logo.svg" alt="" width="34" height="34">Alexander Lombardo</a>
+    <nav aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a href="../writing/">Writing</a>
+      <a href="../#career">Career</a>
+      <a href="../#contact">Contact</a>
+      <a href="Alexander-Lombardo-Resume.html" aria-current="page">Resume</a>
+    </nav>
+  </div>
 </header>
-
+<main id="main">
+<p class="download"><a href="Alexander-Lombardo-Resume.pdf">Download the PDF (one page)</a></p>
 <div class="sheet">
-<section class="page" data-screen-label="Resume" style="box-sizing: border-box; width: 100%; height: 100%; padding: 0.29in 0.6in; background: #ffffff; font-family: 'Source Sans 3', Helvetica, Arial, sans-serif; color: #22262b; font-size: 9.7pt; line-height: 1.3; display: flex; flex-direction: column; gap: 5px;">
+  <h1>Alexander Lombardo</h1>
+  <p class="role">Finance graduate focused on hotels and rental property</p>
+  <ul class="contact">
+    <li><a href="mailto:alexander.h.lombardo@gmail.com">alexander.h.lombardo@gmail.com</a></li>
+    <li><a href="https://alexanderhlombardo.com">alexanderhlombardo.com</a></li>
+    <li><a href="https://www.linkedin.com/in/alexander-lombardo-a29b89209">linkedin.com/in/alexander-lombardo-a29b89209</a></li>
+  </ul>
 
-  <header style="display: flex; flex-direction: column; gap: 5px;">
-    <h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 23pt; font-weight: 600; letter-spacing: 0.01em; color: #14181d; line-height: 1.05;">Alexander Lombardo</h1>
-    <div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 10.6pt; color: #1f3a5f; letter-spacing: 0.07em; text-transform: uppercase;">Finance &middot; Quantitative Finance &amp; Financial Analysis</div>
-    <div style="display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 9.4pt; color: #4a5058; margin-top: 2px;">
-      <span>Authorized to work in the US and EU</span><span style="color: #b9bec5;">|</span>
-      
-      <span>alexander.h.lombardo@gmail.com</span><span style="color: #b9bec5;">|</span>
-      <span>github.com/alexander-lombardo</span><span style="color: #b9bec5;">|</span>
-      <span>linkedin.com/in/alexander-lombardo-a29b89209</span>
-    </div>
-    <div style="height: 2px; background: #1f3a5f; margin-top: 7px;"></div>
-  </header>
+  <h2>Summary</h2>
+  <p>Finance graduate with hotel front desk experience in payments and daily reconciliation. My independent projects cover a hotel&rsquo;s missed budget, a two-family house and a card payment reconciliation. Looking for an entry-level analyst or accounting role in reporting, planning or real estate finance. Authorized to work in the US without sponsorship and able to relocate, including to Atlanta.</p>
 
-  <section style="display: flex; flex-direction: column; gap: 5px;">
-    <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 10.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; color: #1f3a5f;">Summary</h2>
-    <div style="height: 1px; background: #d9dde2;"></div>
-    <p style="margin: 2px 0 0; text-wrap: pretty;">Finance graduate (B.S., cum laude) and current master's student in Quantitative Finance and Insurance (University of Turin) who builds automated financial analysis and reporting tools, designing the analytical logic, data structure, and reporting workflow. Strong in Microsoft Excel and financial statement analysis, with a process-improvement mindset. Seeking an analyst role applying analytical rigor and an automation-first approach to reporting, planning, and decision support. Open to remote and relocation.</p>
-  </section>
+  <h2>Independent projects</h2>
+  <div class="row"><h3>Hotel budget review</h3><span>Excel, SQL &middot; 2026</span></div>
+  <ul class="points">
+    <li>Explains why a 166-room hotel missed its monthly profit budget by $271,036, by separating room nights, room rate, other revenue and costs</li>
+    <li>Shows that filling every empty room at the actual rate would still have missed budget by about $59,000</li>
+  </ul>
+  <div class="row"><h3>Two-family house valuation</h3><span>Python &middot; 2026</span></div>
+  <ul class="points">
+    <li>Runs from rent through operating costs, loan payments and tax to a yearly after-tax return on the cash invested</li>
+    <li>Values a two-family house listed at $224,900 at up to $243,200 at today&rsquo;s rent, using a 13.5% required return I assumed, and finds the rent where the answer changes, about $1,746 a unit</li>
+  </ul>
+  <div class="row"><h3>Card payment reconciliation</h3><span>SQL, simulated data &middot; 2026</span></div>
+  <ul class="points">
+    <li>Matched 300 hotel transactions to card settlements, explained a $100 shortfall, and flagged five open items with who to ask and what to check for each</li>
+  </ul>
 
-  <section style="display: flex; flex-direction: column; gap: 5px;">
-    <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 10.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; color: #1f3a5f;">Education</h2>
-    <div style="height: 1px; background: #d9dde2;"></div>
-    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 2px;">
-      <div>
-        <div style="font-weight: 700; color: #14181d;">University of Turin (Universit&agrave; degli Studi di Torino)</div>
-        <div style="font-style: italic; color: #3b4149;">Master's degree in Quantitative Finance and Insurance &mdash; taught in English</div>
-      </div>
-      <div style="text-align: right; white-space: nowrap; color: #4a5058; font-size: 9.6pt;">Turin, Italy<br />2026&ndash;Present</div>
-    </div>
-    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 2px;">
-      <div>
-        <div style="font-weight: 700; color: #14181d;">University at Albany, State University of New York</div>
-        <div style="font-style: italic; color: #3b4149;">Bachelor of Science in Business Administration, Finance Concentration &mdash; cum laude, GPA 3.33/4.0</div>
-      </div>
-      <div style="text-align: right; white-space: nowrap; color: #4a5058; font-size: 9.6pt;">Albany, NY<br />December 2021</div>
-    </div>
-  </section>
+  <h2>Experience</h2>
+  <div class="row"><h3>Front Desk Associate, Hilton Garden Inn, Clifton Park, NY</h3><span>Jul 2025 &ndash; Oct 2026</span></div>
+  <ul class="points">
+    <li>Processed guest payments and reconciled daily transaction reports, tracing and correcting discrepancies before close</li>
+    <li>Managed reservations, cancellations and guest accounts in hotel management software</li>
+    <li>Served as first contact for guests in person and by phone, and followed requests through with housekeeping and maintenance</li>
+  </ul>
+  <div class="row"><h3>Server, Outback Steakhouse, Madison Heights, MI</h3><span>Sep 2023 &ndash; May 2024</span></div>
+  <ul class="points">
+    <li>Handled high-volume orders, point-of-sale transactions and cash; named Employee of the Month for December</li>
+    <li>One of several serving jobs, about three years of restaurant service in total</li>
+  </ul>
+  <div class="row"><h3>Grounds Crew (seasonal), Van Patten Country Club, Clifton Park, NY</h3><span>Apr 2017 &ndash; Sep 2023</span></div>
+  <ul class="points">
+    <li>Returned to the same crew each season; coordinated daily task assignments and maintained commercial equipment</li>
+  </ul>
 
-  <section style="display: flex; flex-direction: column; gap: 5px;">
-    <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 10.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; color: #1f3a5f;">Analytical Projects</h2>
-    <div style="height: 1px; background: #d9dde2;"></div>
-    <div style="color: #3b4149; font-size: 9.3pt; font-style: italic; margin-top: 2px;">Self-directed builds. I design the analytical logic and data structure, build the tooling, and validate every output against source data.</div>
-    <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 2px;">
+  <h2>Education</h2>
+  <div class="row"><h3>B.S. in Business Administration, finance concentration</h3><span>Dec 2021</span></div>
+  <p>University at Albany, SUNY. Cum laude, GPA 3.33. Coursework in corporate finance, investment management, money and capital markets, managerial accounting and business statistics.</p>
+  <div class="row"><h3>Master&rsquo;s in Quantitative Finance and Insurance, in progress</h3><span>2026 &ndash; present</span></div>
+  <p>University of Turin, Italy</p>
 
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-          <div style="font-weight: 700; color: #14181d;">Financial Reporting Automation Tool <span style="font-weight: 400; font-style: italic; color: #4a5058;">&mdash; personal project</span></div>
-          <div style="white-space: nowrap; color: #4a5058; font-size: 9.6pt;">2025&ndash;2026</div>
-        </div>
-        <ul style="margin: 3px 0 0; padding-left: 15px; display: flex; flex-direction: column; gap: 2px;">
-          <li>Automated a financial reporting workflow that extracts metrics from SEC 10-K and 10-Q filings into standardized variance analysis, margin trends, and liquidity visualizations</li>
-          <li>Built 24 interactive charts covering year-over-year trends, DuPont analysis, and solvency metrics (D/E, D/EBITDA), with risk-flag detection and automated management presentation export</li>
-        </ul>
-      </div>
-
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-          <div style="font-weight: 700; color: #14181d;">Multifamily Investment Underwriting Model <span style="font-weight: 400; font-style: italic; color: #4a5058;">&mdash; personal project</span></div>
-          <div style="white-space: nowrap; color: #4a5058; font-size: 9.6pt;">2026</div>
-        </div>
-        <ul style="margin: 3px 0 0; padding-left: 15px; display: flex; flex-direction: column; gap: 2px;">
-          <li>Built a model that underwrites small multifamily property from net operating income through debt service, before-tax cash flow, income tax, and after-tax cash flow, discounted at a risk-adjusted rate assembled from itemized risk premia</li>
-          <li>Screens on price per square foot, gross rent multiplier, and capitalization rate, with rent estimated per unit from comparable rentals matched on bedroom count; tests each deal under three rent scenarios and two financing structures</li>
-        </ul>
-      </div>
-
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-          <div style="font-weight: 700; color: #14181d;">Automated Portfolio Rebalancer &amp; Budget Planner <span style="font-weight: 400; font-style: italic; color: #4a5058;">&mdash; personal projects</span></div>
-          <div style="white-space: nowrap; color: #4a5058; font-size: 9.6pt;">2025&ndash;2026</div>
-        </div>
-        <ul style="margin: 3px 0 0; padding-left: 15px; display: flex; flex-direction: column; gap: 2px;">
-          <li>Designed a system that researches S&amp;P 500 and NASDAQ fundamentals from SEC EDGAR filings and economic data, scores company quality, and rebalances allocations accordingly; paired it with a budgeting tool that classifies statement activity into fixed and variable expenses and prioritizes savings goals</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <section style="display: flex; flex-direction: column; gap: 5px;">
-    <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 10.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; color: #1f3a5f;">Professional Experience</h2>
-    <div style="height: 1px; background: #d9dde2;"></div>
-    <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 2px;">
-
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-          <div><span style="font-weight: 700; color: #14181d;">Front Desk Associate</span><span style="color: #4a5058;">, Hilton Garden Inn</span></div>
-          <div style="white-space: nowrap; color: #4a5058; font-size: 9.6pt;">Clifton Park, NY &middot; Jul 2025&ndash;Oct 2026</div>
-        </div>
-        <ul style="margin: 3px 0 0; padding-left: 15px; display: flex; flex-direction: column; gap: 2px;">
-          <li>Processed guest payments and reconciled daily transaction reports, resolving discrepancies before close</li>
-          <li>Managed reservations, cancellations, and guest accounts in hotel management software with a high standard of data accuracy, coordinating across housekeeping and maintenance to keep operations on schedule</li>
-        </ul>
-      </div>
-
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-          <div><span style="font-weight: 700; color: #14181d;">Server</span><span style="color: #4a5058;">, Outback Steakhouse</span></div>
-          <div style="white-space: nowrap; color: #4a5058; font-size: 9.6pt;">Madison Heights, MI &middot; Sep 2023&ndash;May 2024</div>
-        </div>
-        <ul style="margin: 3px 0 0; padding-left: 15px; display: flex; flex-direction: column; gap: 2px;">
-          <li>Handled high-volume POS transactions and cash handling with accuracy; named Employee of the Month (December)</li>
-        </ul>
-      </div>
-
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
-          <div><span style="font-weight: 700; color: #14181d;">Grounds Crew</span><span style="color: #4a5058;">, Van Patten Country Club</span></div>
-          <div style="white-space: nowrap; color: #4a5058; font-size: 9.6pt;">Clifton Park, NY &middot; Apr 2017&ndash;Nov 2021</div>
-        </div>
-        <ul style="margin: 3px 0 0; padding-left: 15px; display: flex; flex-direction: column; gap: 2px;">
-          <li>Identified operational inefficiencies and reassigned equipment by performance, establishing permanent assignments that improved crew productivity; coordinated daily task assignments and maintained commercial equipment</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <section style="display: flex; flex-direction: column; gap: 5px;">
-    <h2 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 10.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; color: #1f3a5f;">Skills</h2>
-    <div style="height: 1px; background: #d9dde2;"></div>
-    <div style="display: grid; grid-template-columns: 1.15in 1fr; gap: 3px 12px; margin-top: 2px; font-size: 9.4pt;">
-      <div style="font-weight: 700; color: #1f3a5f;">Financial Analysis</div>
-      <div>Financial statement analysis, variance analysis, ratio analysis, SEC filings (10-K, 10-Q), cash-flow analysis, DuPont framework, liquidity &amp; solvency metrics, GAAP fundamentals</div>
-      <div style="font-weight: 700; color: #1f3a5f;">Tools</div>
-      <div>Microsoft Excel (advanced), Microsoft Office Suite, PowerPoint, data visualization, Git/GitHub workflows, working familiarity with Python for data analysis</div>
-      <div style="font-weight: 700; color: #1f3a5f;">Process</div>
-      <div>Reporting automation, workflow design, data extraction, standardized reporting</div>
-      <div style="font-weight: 700; color: #1f3a5f;">Languages</div>
-      <div>Spanish &mdash; intermediate</div>
-    </div>
-  </section>
-
-</section>
+  <h2>Skills</h2>
+  <dl>
+    <dt>Excel</dt><dd>Advanced: XLOOKUP, INDEX-MATCH, SUMIFS, pivot tables</dd>
+    <dt>SQL</dt><dd>Working level: used in both hotel projects</dd>
+    <dt>Python</dt><dd>Working level: used to build the property model</dd>
+    <dt>AI tools</dt><dd>Claude Code</dd>
+    <dt>Other tools</dt><dd>PowerPoint, Git</dd>
+    <dt>Languages</dt><dd>Spanish (intermediate), Italian (basic)</dd>
+  </dl>
 </div>
+</main>
 </body>
 </html>
