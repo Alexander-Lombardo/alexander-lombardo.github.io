@@ -67,8 +67,8 @@ icons = {size: icon(size) for size in (16, 32, 48)}
 body{{box-sizing:border-box;width:1200px;height:630px;margin:0;padding:68px 76px;display:flex;flex-direction:column;
 justify-content:space-between;background:{INK};color:#fff;font:400 32px/1.4 PS}}
 .name{{display:flex;align-items:center;gap:20px;font-size:34px;font-weight:600;letter-spacing:-.01em}}.name svg{{width:62px}}
-h1{{margin:0 0 0 -5px;font-size:80px;font-weight:600;line-height:1.08;letter-spacing:-.032em}}
+h1{{margin:0 0 0 -5px;font-size:80px;font-weight:600;line-height:1.08;letter-spacing:-.032em;text-wrap:balance}}
 p{{margin:0;padding-top:28px;border-top:2px solid #7f8a98;color:#d8dee5}}</style>
 <div class="name">{svg(MARK, WHITE)}Alexander Lombardo</div>
-<h1>Finance graduate focused on hotels and rental property</h1>
+<h1>Finance graduate focused on budgeting, valuation and reconciliation</h1>
 <p>alexanderhlombardo.com</p>""", 1200, 630))

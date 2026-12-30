@@ -1,6 +1,6 @@
 # Portfolio website
 
-Alexander Lombardo's portfolio: independent finance projects on hotels and rental property.
+Alexander Lombardo's portfolio: independent finance projects in budgeting, valuation and reconciliation.
 Live at <https://alexanderhlombardo.com/>
 
 Static HTML and CSS, no build step. GitHub Pages serves branch `main` from the repository root.
